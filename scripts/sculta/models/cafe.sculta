@@ -1,0 +1,124 @@
+# 街角咖啡（Corner Cafe）
+# 坐标系：Z-up，-Y 为正面（导出 glTF 后为 +Z），宽 4.4m 深 3.2m，屋顶平台 Z=3.34，巨型精雕咖啡杯立于屋顶
+
+# 1. 石砌基脚 + 墨绿木饰面咖啡馆主体（正面凹嵌双连拱形大橱窗 + 入口凹门）
+plinth = box(4.44, 3.24, 0.26, at=(0, 0.2, 0), z0=0)
+  | bevel("top_rim", 0.04, segs=1)
+  | mat("cafe_plinth", color=(0.78, 0.74, 0.67), roughness=0.88)
+
+_win_l = box(1.22, 0.55, 1.15, at=(-1.18, -1.35, 0), z0=0.68)
+  | add(cyl(0.61, 0.55, segs=14, axis=y, at=(-1.18, -1.35, 1.83)))
+_win_r = box(1.22, 0.55, 1.15, at=(1.18, -1.35, 0), z0=0.68)
+  | add(cyl(0.61, 0.55, segs=14, axis=y, at=(1.18, -1.35, 1.83)))
+_door_rec = box(0.86, 0.45, 1.88, at=(0, -1.35, 0), z0=0.26)
+_side_win_l = box(0.45, 1.15, 1.05, at=(-2.12, 0.2, 0), z0=1.02)
+_side_win_r = box(0.45, 1.15, 1.05, at=(2.12, 0.2, 0), z0=1.02)
+_rear_win = box(1.4, 0.45, 0.95, at=(0, 1.72, 0), z0=1.15)
+
+wall_body = box(4.30, 3.10, 2.86, at=(0, 0.2, 0), z0=0.26)
+  | bevel("vertical", 0.08, segs=1)
+  | cut(_win_l)
+  | cut(_win_r)
+  | cut(_door_rec)
+  | cut(_side_win_l)
+  | cut(_side_win_r)
+  | cut(_rear_win)
+  | mat("cafe_green", color=(0.18, 0.34, 0.27), roughness=0.78)
+
+# 2. 暖奶油腰线 + 四角木质壁柱 + 阶梯檐口女儿墙
+dado_trim = box(4.36, 3.16, 0.10, at=(0, 0.2, 0), z0=0.62)
+  | mat("cafe_cream_trim", color=(0.95, 0.90, 0.80), roughness=0.72)
+
+pilasters = box(0.22, 0.22, 2.86, at=(-2.06, -1.26, 0), z0=0.26)
+  | add(box(0.22, 0.22, 2.86, at=(2.06, -1.26, 0), z0=0.26))
+  | add(box(0.22, 0.22, 2.86, at=(-0.48, -1.28, 0), z0=0.26))
+  | add(box(0.22, 0.22, 2.86, at=(0.48, -1.28, 0), z0=0.26))
+  | mat("cafe_pilaster", color=(0.13, 0.25, 0.20), roughness=0.75)
+
+cornice = box(4.62, 3.42, 0.26, at=(0, 0.2, 0), z0=3.10)
+  | bevel("top_rim", 0.05, segs=1)
+  | mat("cafe_cornice", color=(0.12, 0.22, 0.17), roughness=0.72)
+
+# 凹陷式屋顶女儿墙围边
+_roof_well = box(4.18, 2.98, 0.35, at=(0, 0.2, 0), z0=3.34)
+parapet = box(4.54, 3.34, 0.24, at=(0, 0.2, 0), z0=3.32)
+  | cut(_roof_well)
+  | mat("cafe_parapet", color=(0.20, 0.36, 0.29), roughness=0.75)
+
+# 3. 发光拱窗玻璃 + 木格窗棂 + 实木玻璃门
+win_glow = box(1.16, 0.08, 1.12, at=(-1.18, -1.24, 0), z0=0.69)
+  | add(cyl(0.58, 0.08, segs=14, axis=y, at=(-1.18, -1.24, 1.81)))
+  | add(box(1.16, 0.08, 1.12, at=(1.18, -1.24, 0), z0=0.69))
+  | add(cyl(0.58, 0.08, segs=14, axis=y, at=(1.18, -1.24, 1.81)))
+  | add(box(0.08, 1.08, 0.98, at=(-2.04, 0.2, 0), z0=1.05))
+  | add(box(0.08, 1.08, 0.98, at=(2.04, 0.2, 0), z0=1.05))
+  | add(box(1.32, 0.08, 0.88, at=(0, 1.64, 0), z0=1.18))
+  | mat("cafe_win_glow", color=(1.0, 0.91, 0.68), emissive=(1.0, 0.82, 0.45), emissive_strength=1.1, roughness=0.3)
+
+mullions = box(0.06, 0.12, 1.70, at=(-1.18, -1.26, 0), z0=0.68)
+  | add(box(1.18, 0.12, 0.06, at=(-1.18, -1.26, 0), z0=1.35))
+  | add(box(0.06, 0.12, 1.70, at=(1.18, -1.26, 0), z0=0.68))
+  | add(box(1.18, 0.12, 0.06, at=(1.18, -1.26, 0), z0=1.35))
+  | mat("cafe_mullion", color=(0.94, 0.88, 0.76), roughness=0.65)
+
+door_wood = box(0.80, 0.12, 1.84, at=(0, -1.22, 0), z0=0.26)
+  | mat("cafe_door", color=(0.48, 0.29, 0.17), roughness=0.68)
+
+# 4. 斜坡奶油绿相间遮阳雨篷（立面斜切造型，沿 X 铺满正面，向 -Y 向前倾斜下垂）
+awning_base = extrude2d([
+  (0.0, 0.0),
+  (0.0, 0.48),
+  (-0.92, 0.14),
+  (-0.92, 0.0)
+], -2.14, 2.14)
+  | rot(90, 0, 0)
+  | rot(0, 0, 90)
+  | move(0, -1.36, 2.14)
+  | mat("awning_green", color=(0.18, 0.42, 0.31), roughness=0.78)
+
+awning_stripes = extrude2d([
+  (0.0, 0.48),
+  (0.0, 0.53),
+  (-0.92, 0.19),
+  (-0.92, 0.14)
+], -0.18, 0.18)
+  | rot(90, 0, 0)
+  | rot(0, 0, 90)
+  | move(-1.56, -1.36, 2.14)
+  | pattern_linear(5, step=(0.78, 0, 0))
+  | mat("awning_cream", color=(0.97, 0.93, 0.84), roughness=0.75)
+
+# 5. 屋顶标志雕塑：精雕陶瓷咖啡杯 + 托盘 + 弧形杯柄 + 浓郁拉花咖啡液面
+saucer = revolve([
+  (0.0, 3.36),
+  (0.66, 3.36),
+  (0.98, 3.50),
+  (0.94, 3.55),
+  (0.60, 3.44),
+  (0.0, 3.44)
+], segs=20)
+  | move(0, 0.1, 0)
+  | mat("porcelain_saucer", color=(0.97, 0.95, 0.90), roughness=0.35)
+
+cup = revolve([
+  (0.0, 3.44),
+  (0.50, 3.44),
+  (0.66, 3.88),
+  (0.70, 4.34),
+  (0.62, 4.34),
+  (0.58, 3.90),
+  (0.42, 3.54),
+  (0.0, 3.54)
+], segs=20)
+  | move(0, 0.1, 0)
+  | mat("porcelain_cup", color=(1.0, 0.98, 0.94), roughness=0.30)
+
+cup_handle = arc_tube(center=(0.64, 0.1, 3.92), rx=0.28, rz=0.28, start=-82, end=82, r=0.075)
+  | mat("porcelain_handle", color=(1.0, 0.98, 0.94), roughness=0.30)
+
+coffee_surface = cyl(0.61, 0.08, segs=18, at=(0, 0.1, 0), z0=4.22)
+  | mat("coffee_espresso", color=(0.34, 0.19, 0.11), roughness=0.25)
+
+latte_art = sphere(0.18, segs=10, at=(0, 0.1, 4.29))
+  | scale(1.2, 1.0, 0.15)
+  | mat("latte_foam", color=(0.95, 0.87, 0.74), roughness=0.6)

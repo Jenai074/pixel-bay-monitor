@@ -1,0 +1,83 @@
+# 泽木服饰（Zemu Fashion Boutique — 老城区旗舰精品店）
+# 坐标系：Z-up，-Y 为正面（导出 glTF 后为 +Z），宽 4.7m 深 3.2m，高 3.9m
+# 特色：双层侘寂原木风建筑、深凹落地橱窗、二层竖向柚木格栅、胡桃木挑檐与天窗
+
+# 1. 深胡桃木基座
+base_plinth = box(4.76, 3.28, 0.24, at=(0, 0.15, 0), z0=0)
+  | bevel("top_rim", 0.04, segs=1)
+  | mat("zemu_walnut_base", color=(0.41, 0.29, 0.20), roughness=0.82)
+
+# 2. 奶油肌理主楼体（一层超大凹嵌落地展示橱窗 + 入口门洞 + 二层试衣间凹窗）
+_ground_vitrine_l = box(1.75, 0.65, 1.56, at=(-1.12, -1.35, 0), z0=0.34)
+_ground_door = box(0.92, 0.65, 1.82, at=(0.28, -1.35, 0), z0=0.24)
+_ground_vitrine_r = box(1.18, 0.65, 1.56, at=(1.42, -1.35, 0), z0=0.34)
+_upper_gallery = box(3.40, 0.50, 1.08, at=(0, -1.35, 0), z0=2.34)
+_rear_win_1 = box(1.25, 0.45, 0.95, at=(-1.1, 1.65, 0), z0=2.38)
+_rear_win_2 = box(1.25, 0.45, 0.95, at=(1.1, 1.65, 0), z0=2.38)
+
+main_walls = box(4.68, 3.18, 3.40, at=(0, 0.15, 0), z0=0.24)
+  | bevel("vertical", 0.06, segs=1)
+  | cut(_ground_vitrine_l)
+  | cut(_ground_door)
+  | cut(_ground_vitrine_r)
+  | cut(_upper_gallery)
+  | cut(_rear_win_1)
+  | cut(_rear_win_2)
+  | mat("zemu_plaster", color=(0.96, 0.93, 0.88), roughness=0.85)
+
+# 3. 深胡桃木檐口大挑檐 + 入口挑篷
+roof_eave = box(5.06, 3.58, 0.26, at=(0, 0.15, 0), z0=3.62)
+  | bevel("top_rim", 0.05, segs=1)
+  | mat("zemu_eave", color=(0.35, 0.24, 0.16), roughness=0.72)
+
+canopy = box(4.66, 0.88, 0.14, at=(0, -1.78, 0), z0=2.04)
+  | bevel("outer_rim", 0.03, segs=1)
+  | mat("zemu_canopy", color=(0.54, 0.37, 0.23), roughness=0.72)
+
+# 4. 标志性「泽木」二层竖向原木格栅（11根精细柚木竖条）
+wood_louvers = box(0.09, 0.16, 1.12, at=(-1.75, -1.46, 0), z0=2.32)
+  | pattern_linear(11, step=(0.35, 0, 0))
+  | mat("zemu_teak", color=(0.66, 0.46, 0.29), roughness=0.68)
+
+# 5. 一层/二层暖光玻璃内衬 + 试衣间米杏帷帘轮廓
+shop_glow = box(1.70, 0.08, 1.52, at=(-1.12, -1.16, 0), z0=0.36)
+  | add(box(1.12, 0.08, 1.52, at=(1.42, -1.16, 0), z0=0.36))
+  | add(box(3.32, 0.08, 1.04, at=(0, -1.24, 0), z0=2.36))
+  | add(box(1.18, 0.08, 0.88, at=(-1.1, 1.56, 0), z0=2.40))
+  | add(box(1.18, 0.08, 0.88, at=(1.1, 1.56, 0), z0=2.40))
+  | mat("zemu_warm_glass", color=(1.0, 0.94, 0.80), emissive=(1.0, 0.86, 0.56), emissive_strength=1.0, roughness=0.25)
+
+fitting_curtains = box(0.58, 0.10, 1.00, at=(-1.28, -1.29, 0), z0=2.38)
+  | add(box(0.58, 0.10, 1.00, at=(1.28, -1.29, 0), z0=2.38))
+  | mat("zemu_linen", color=(0.90, 0.82, 0.70), roughness=0.88)
+
+# 6. 实木玻璃入户门 + 左侧原木衣架（挂4件大衣）+ 右侧阶梯鞋架
+entry_door = box(0.86, 0.10, 1.78, at=(0.28, -1.18, 0), z0=0.24)
+  | mat("zemu_door", color=(0.45, 0.31, 0.20), roughness=0.65)
+
+coat_bar = cyl(0.03, 1.48, segs=8, axis=x, at=(-1.12, -1.36, 1.48))
+  | mat("zemu_brass", color=(0.82, 0.68, 0.36), metallic=0.75, roughness=0.35)
+
+coat_1 = box(0.24, 0.14, 0.72, at=(-1.60, -1.36, 0), z0=0.72)
+  | bevel("top_rim", 0.04, segs=1)
+  | mat("coat_camel", color=(0.79, 0.61, 0.43), roughness=0.85)
+coat_2 = box(0.24, 0.14, 0.76, at=(-1.28, -1.36, 0), z0=0.68)
+  | bevel("top_rim", 0.04, segs=1)
+  | mat("coat_slate", color=(0.43, 0.56, 0.66), roughness=0.85)
+coat_3 = box(0.24, 0.14, 0.68, at=(-0.96, -1.36, 0), z0=0.76)
+  | bevel("top_rim", 0.04, segs=1)
+  | mat("coat_ivory", color=(0.93, 0.89, 0.82), roughness=0.85)
+coat_4 = box(0.24, 0.14, 0.74, at=(-0.64, -1.36, 0), z0=0.70)
+  | bevel("top_rim", 0.04, segs=1)
+  | mat("coat_sage", color=(0.46, 0.57, 0.44), roughness=0.85)
+
+shoe_rack = box(0.98, 0.34, 0.32, at=(1.42, -1.34, 0), z0=0.36)
+  | add(box(0.84, 0.22, 0.26, at=(1.42, -1.28, 0), z0=0.68))
+  | mat("zemu_oak_rack", color=(0.74, 0.55, 0.36), roughness=0.75)
+
+# 7. 屋顶采光天窗
+skylight_frame = box(1.85, 1.05, 0.22, at=(0, 0.15, 0), z0=3.86)
+  | bevel("top_rim", 0.04, segs=1)
+  | mat("skylight_dark", color=(0.30, 0.22, 0.16), roughness=0.65)
+skylight_glass = box(1.62, 0.82, 0.08, at=(0, 0.15, 0), z0=4.04)
+  | mat("skylight_pane", color=(0.76, 0.90, 0.95), roughness=0.2)

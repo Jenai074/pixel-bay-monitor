@@ -1,0 +1,86 @@
+# 潮信渔具（Coastal Timber Boathouse Tackle Shop）
+# 坐标系：Z-up，-Y 为正面（导出 glTF 后为 +Z），宽 4.5m 深 3.2m，总高 4.65m
+# 特色：木栈道甲板 + 蓝白海滨船屋 + 陡坡双坡屋顶 + 阁楼圆形舷窗 + 凹嵌橱窗门廊 + 外墙救生圈
+
+# 1. 架空海滨木栈道甲板 + 底部短木桩
+deck = box(5.16, 4.30, 0.24, at=(0, -0.22, 0), z0=0.02)
+  | bevel("top_rim", 0.03, segs=1)
+  | mat("tackle_boardwalk", color=(0.72, 0.55, 0.37), roughness=0.86)
+
+# 2. 海岸木屋墙体（正面凹嵌展示橱窗 + 船舱木门 + 两侧舷窗）
+_shop_win = box(1.80, 0.50, 1.15, at=(-0.78, -1.32, 0), z0=0.88)
+_shop_door = box(0.92, 0.50, 1.80, at=(1.08, -1.32, 0), z0=0.26)
+_side_port_l = cyl(0.32, 0.50, segs=12, axis=x, at=(-2.12, 0.15, 1.55))
+_side_port_r = cyl(0.32, 0.50, segs=12, axis=x, at=(2.12, 0.15, 1.55))
+
+cabin_walls = box(4.40, 3.10, 2.54, at=(0, 0.15, 0), z0=0.26)
+  | cut(_shop_win)
+  | cut(_shop_door)
+  | cut(_side_port_l)
+  | cut(_side_port_r)
+  | mat("tackle_white", color=(0.94, 0.97, 0.99), roughness=0.82)
+
+# 海蓝色下部护墙围裙
+blue_wainscot = box(4.48, 3.18, 0.66, at=(0, 0.15, 0), z0=0.26)
+  | cut(box(1.02, 0.60, 0.72, at=(1.08, -1.32, 0), z0=0.24))
+  | mat("tackle_navy_band", color=(0.18, 0.43, 0.61), roughness=0.78)
+
+# 阁楼前后三角形山墙（含正面标志性圆形阁楼舷窗！）
+_attic_porthole = cyl(0.34, 0.70, segs=14, axis=y, at=(0, -1.36, 3.46))
+gable_core = extrude2d([
+  (-2.16, 0.0),
+  (2.16, 0.0),
+  (0.0, 1.62)
+], -1.52, 1.52)
+  | rot(90, 0, 0)
+  | move(0, 0.15, 2.78)
+  | cut(_attic_porthole)
+  | mat("tackle_gable", color=(0.91, 0.95, 0.98), roughness=0.82)
+
+# 3. 陡坡海蓝船屋双坡屋顶（悬挑屋檐 + 白色山墙封檐板）
+boathouse_roof = extrude2d([
+  (-2.52, -0.14),
+  (-2.52, 0.08),
+  (0.0, 1.88),
+  (2.52, 0.08),
+  (2.52, -0.14),
+  (0.0, 1.64)
+], -1.90, 1.90)
+  | rot(90, 0, 0)
+  | move(0, 0.15, 2.78)
+  | mat("tackle_roof_blue", color=(0.14, 0.35, 0.51), roughness=0.72)
+
+ridge_cap = box(0.22, 3.90, 0.20, at=(0, 0.15, 0), z0=4.56)
+  | mat("tackle_ridge", color=(0.95, 0.97, 0.99), roughness=0.72)
+
+# 4. 发光橱窗、阁楼圆舷窗 + 铜框 + 实木船舱门
+glow_panes = box(1.72, 0.08, 1.08, at=(-0.78, -1.16, 0), z0=0.91)
+  | add(cyl(0.30, 0.08, segs=14, axis=y, at=(0, -1.24, 3.46)))
+  | add(cyl(0.28, 0.08, segs=12, axis=x, at=(-2.04, 0.15, 1.55)))
+  | add(cyl(0.28, 0.08, segs=12, axis=x, at=(2.04, 0.15, 1.55)))
+  | mat("tackle_glow", color=(1.0, 0.92, 0.68), emissive=(1.0, 0.84, 0.46), emissive_strength=1.1)
+
+porthole_ring = torus(0.34, 0.05, segs=14, rot=(90, 0, 0), at=(0, -1.36, 3.46))
+  | mat("tackle_brass_ring", color=(0.86, 0.68, 0.32), metallic=0.65, roughness=0.38)
+
+door_blue = box(0.86, 0.12, 1.76, at=(1.08, -1.22, 0), z0=0.26)
+  | mat("tackle_door", color=(0.22, 0.39, 0.52), roughness=0.72)
+
+# 5. 前廊斜坡遮阳雨篷 + 门廊木立柱 + 外墙红白救生圈
+porch_roof = extrude2d([
+  (0.0, 0.0),
+  (0.0, 0.40),
+  (-0.96, 0.12),
+  (-0.96, 0.0)
+], -2.20, 2.20)
+  | rot(90, 0, 0)
+  | rot(0, 0, 90)
+  | move(0, -1.36, 2.22)
+  | mat("tackle_awning", color=(0.17, 0.46, 0.68), roughness=0.75)
+
+porch_posts = box(0.14, 0.14, 2.02, at=(-2.05, -2.18, 0), z0=0.24)
+  | add(box(0.14, 0.14, 2.02, at=(2.05, -2.18, 0), z0=0.24))
+  | mat("tackle_posts", color=(0.94, 0.96, 0.98), roughness=0.75)
+
+lifebuoy = torus(0.30, 0.095, segs=14, rot=(90, 0, 0), at=(1.82, -1.44, 1.72))
+  | mat("lifebuoy_red", color=(0.90, 0.28, 0.22), roughness=0.65)

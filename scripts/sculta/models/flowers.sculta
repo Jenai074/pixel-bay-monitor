@@ -1,0 +1,98 @@
+# 南枝花坊（Victorian Botanical Glass Conservatory）
+# 坐标系：Z-up，-Y 为正面（导出 glTF 后为 +Z），宽 4.5m 深 3.3m，高 4.35m
+# 特色：暖红砖倒角矮墙 + 维多利亚式拱形薄荷玻璃温室 + 白色铁艺拱肋 + 拱门玻璃门廊 + 室内花台
+
+# 1. 倒角暖砖砌矮墙基座（正面留出拱门入口通道）
+_door_gap = box(1.12, 0.90, 0.95, at=(0, -1.55, 0), z0=0.0)
+
+brick_base = box(4.48, 3.28, 0.82, at=(0, 0.15, 0), z0=0)
+  | bevel("top_rim", 0.06, segs=1)
+  | cut(_door_gap)
+  | mat("flower_brick", color=(0.86, 0.74, 0.62), roughness=0.86)
+
+stone_cap = box(4.56, 3.36, 0.10, at=(0, 0.15, 0), z0=0.78)
+  | cut(box(1.16, 0.95, 0.20, at=(0, -1.55, 0), z0=0.74))
+  | mat("flower_cap_stone", color=(0.95, 0.92, 0.86), roughness=0.78)
+
+# 2. 半透明薄荷绿维多利亚拱顶玻璃屋体（圆弧拱顶截面沿 X 挤出！）
+glass_body = extrude2d([
+  (-1.52, 0.0),
+  (1.52, 0.0),
+  (1.52, 1.92),
+  (1.36, 2.48),
+  (0.95, 2.94),
+  (0.38, 3.20),
+  (-0.38, 3.20),
+  (-0.95, 2.94),
+  (-1.36, 2.48),
+  (-1.52, 1.92)
+], -2.12, 2.12)
+  | rot(90, 0, 0)
+  | rot(0, 0, 90)
+  | move(0, 0.15, 0.84)
+  | mat("conservatory_glass", color=(0.76, 0.95, 0.88), alpha=0.56, roughness=0.18)
+
+# 3. 精致白色铸铁拱形骨架（5 道等距拱肋 + 纵梁 + 屋脊花冠）
+_rib_outer = extrude2d([
+  (-1.58, 0.0),
+  (1.58, 0.0),
+  (1.58, 1.94),
+  (1.41, 2.54),
+  (0.98, 3.01),
+  (0.39, 3.28),
+  (-0.39, 3.28),
+  (-0.98, 3.01),
+  (-1.41, 2.54),
+  (-1.58, 1.94)
+], -0.055, 0.055)
+_rib_inner = extrude2d([
+  (-1.44, -0.05),
+  (1.44, -0.05),
+  (1.44, 1.90),
+  (1.28, 2.44),
+  (0.89, 2.86),
+  (0.34, 3.12),
+  (-0.34, 3.12),
+  (-0.89, 2.86),
+  (-1.28, 2.44),
+  (-1.44, 1.90)
+], -0.10, 0.10)
+
+arch_ribs = _rib_outer
+  | cut(_rib_inner)
+  | rot(90, 0, 0)
+  | rot(0, 0, 90)
+  | move(-2.12, 0.15, 0.84)
+  | pattern_linear(5, step=(1.06, 0, 0))
+  | mat("iron_white", color=(0.98, 0.97, 0.94), roughness=0.45)
+
+ridge_crest = box(4.42, 0.14, 0.24, at=(0, 0.15, 0), z0=4.06)
+  | mat("iron_ridge", color=(0.96, 0.95, 0.91), roughness=0.45)
+
+eave_bars = box(4.36, 0.10, 0.10, at=(0, -1.40, 0), z0=2.72)
+  | add(box(4.36, 0.10, 0.10, at=(0, 1.70, 0), z0=2.72))
+  | mat("iron_eave", color=(0.96, 0.95, 0.91), roughness=0.45)
+
+# 4. 正面突出拱形玻璃花房门廊
+_vestibule_cut = box(0.96, 0.95, 1.56, at=(0, -1.68, 0), z0=0.0)
+  | add(cyl(0.48, 0.95, segs=14, axis=y, at=(0, -1.68, 1.56)))
+
+vestibule = box(1.36, 0.62, 1.65, at=(0, -1.66, 0), z0=0.0)
+  | add(cyl(0.68, 0.62, segs=14, axis=y, at=(0, -1.66, 1.65)))
+  | cut(_vestibule_cut)
+  | mat("vestibule_white", color=(0.97, 0.96, 0.93), roughness=0.52)
+
+entry_glow = box(0.92, 0.08, 1.52, at=(0, -1.42, 0), z0=0.04)
+  | add(cyl(0.46, 0.08, segs=14, axis=y, at=(0, -1.42, 1.56)))
+  | mat("flower_entry_glow", color=(1.0, 0.94, 0.80), emissive=(1.0, 0.86, 0.58), emissive_strength=0.95)
+
+# 5. 室内错落鲜花苗床（透过薄荷玻璃清晰可见粉/黄/绿花丛！）
+indoor_table = box(3.40, 1.85, 0.65, at=(0, 0.25, 0), z0=0.10)
+  | mat("indoor_wood_bench", color=(0.64, 0.48, 0.32), roughness=0.82)
+
+bloom_pink = sphere(0.54, segs=8, at=(-1.05, 0.18, 1.15))
+  | mat("bloom_rose", color=(0.95, 0.48, 0.62), roughness=0.82)
+bloom_green = sphere(0.60, segs=8, at=(0.0, 0.36, 1.24))
+  | mat("bloom_leaf", color=(0.36, 0.72, 0.42), roughness=0.82)
+bloom_gold = sphere(0.52, segs=8, at=(1.05, 0.16, 1.12))
+  | mat("bloom_sun", color=(0.99, 0.82, 0.34), roughness=0.82)

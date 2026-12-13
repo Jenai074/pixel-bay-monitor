@@ -8,6 +8,7 @@
     "dev": "node scripts/dev.mjs",
     "server": "node server/index.mjs",
     "dev:web": "vite web",
+    "build:models": "node scripts/sculta/build-models.mjs",
     "build": "vite build web",
     "start": "node server/index.mjs --open",
     "open": "node scripts/launch.mjs",
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19.0.0",
     "@types/three": "^0.174.0",
     "@vitejs/plugin-react": "^4.3.4",
+    "sculta-3d": "^0.4.6",
     "typescript": "^5.7.3",
     "vite": "^6.2.0"
   }

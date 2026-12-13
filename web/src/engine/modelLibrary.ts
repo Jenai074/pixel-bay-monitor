@@ -126,6 +126,18 @@ export const MODEL_CATALOG: Record<string, ModelDef> = {
   'veh:delivery-bike': { url: '/models/voxel/delivery_bike.glb', frontYaw: 0, defaultScale: 0.68 },
   'veh:scooter': { url: '/models/voxel/scooter.glb', frontYaw: 0, defaultScale: 0.68 },
   'veh:moto': { url: '/models/voxel/motorcycle.glb', frontYaw: 0, defaultScale: 0.68 },
+
+  // === Sculta Pure-Rust Sculpted Harbor City Signature Landmarks (1:1 world meters, front faces +Z) ===
+  'scu:lighthouse': { url: '/models/sculta/lighthouse.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:cafe': { url: '/models/sculta/cafe.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:zemu-fashion': { url: '/models/sculta/zemu_fashion.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:cinema': { url: '/models/sculta/cinema.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:bookstore': { url: '/models/sculta/bookstore.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:bathhouse': { url: '/models/sculta/bathhouse.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:tackle': { url: '/models/sculta/tackle.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:hanfu': { url: '/models/sculta/hanfu.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:temple': { url: '/models/sculta/temple.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:flowers': { url: '/models/sculta/flowers.glb', frontYaw: 0, defaultScale: 1.0 },
 }
 
 export type ModelKey = keyof typeof MODEL_CATALOG
@@ -223,8 +235,11 @@ function convertToToonMaterial(src: THREE.Material, tint?: number): THREE.Materi
     color,
     map,
     gradientMap: TOON_GRADIENT_MAP,
+    emissive: std.emissive ? std.emissive.clone() : new THREE.Color(0x000000),
+    emissiveIntensity: std.emissive ? Math.min(1.25, std.emissiveIntensity ?? 1) : 0,
     transparent: Boolean(std.transparent),
     opacity: std.opacity ?? 1,
+    depthWrite: !std.transparent,
     alphaTest: std.alphaTest ?? 0,
     side: std.side ?? THREE.FrontSide,
     vertexColors: Boolean((std as unknown as { vertexColors?: boolean }).vertexColors),

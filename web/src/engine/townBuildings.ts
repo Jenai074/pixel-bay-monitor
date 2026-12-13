@@ -443,46 +443,24 @@ export function buildPlaceBuilding(
   // A. 潮信渔具 — Nautical Blue-White Wooden Fisherman Cabin + Rod Rack + Buoys!
   // =========================================================================
   if (s === 'tackle') {
-    labelY = 4.9
-    // Elevated boardwalk deck
-    makeBox(5.2, 0.24, 4.4, toonMat(0xb88b5e), 0, 0.12, 0.25, { parent: g, outline: 0.014 })
-    // Coastal clapboard cabin
-    makeBox(4.4, 2.75, 3.1, toonMat(0xeef6fa), 0, 1.56, -0.15, { parent: g, outline: 0.022 })
-    // Blue wainscot band
-    makeBox(4.48, 0.85, 3.18, toonMat(0x2d6d9a), 0, 0.65, -0.15, { parent: g })
-    // Steep pitched navy-blue coastal roof
-    const roof = new THREE.Mesh(new THREE.ConeGeometry(3.45, 1.5, 4), toonMat(0x235982))
-    roof.position.set(0, 3.68, -0.15)
-    roof.rotation.y = Math.PI / 4
-    roof.scale.set(1.06, 1, 0.82)
-    roof.castShadow = true
-    addOutline(roof, 0.018)
-    g.add(roof)
-    // Blue & white striped awning
-    addStripedAwning(g, 4.4, 1.05, 0, 2.4, 1.75, '#2b75ad', '#f7fbff')
-    // Tackle shop window & door
-    makeBox(1.85, 1.15, 0.1, winMat, -0.75, 1.48, 1.44, { parent: g, cast: false })
-    makeBox(0.95, 1.85, 0.12, toonMat(0x3a6484), 1.1, 1.16, 1.44, { parent: g })
+    labelY = 5.2
+    // Sculta 精雕海岸木质船屋（陡坡海蓝屋顶 + 阁楼铜框圆舷窗 + 凹嵌橱窗门廊 + 外墙救生圈）
+    modelLib.mount(g, 'scu:tackle', { x: 0, y: 0, z: 0.13, inspect: inspectInfo })
     // SIGNATURE PROP 1: Standing Fishing Rod Display Rack (5 colorful rods!)
-    makeBox(1.35, 0.42, 0.45, toonMat(0x7c5434), -1.45, 0.45, 1.95, { parent: g })
+    makeBox(1.35, 0.42, 0.45, toonMat(0x7c5434), -1.45, 0.45, 2.02, { parent: g })
     const rodColors = [0xff6b4a, 0x3ad1b2, 0xf2c94c, 0x4aa3f0, 0xf07ab8]
     rodColors.forEach((rc, idx) => {
       const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.04, 2.15, 6), toonMat(rc))
-      rod.position.set(-1.95 + idx * 0.25, 1.38, 1.98)
+      rod.position.set(-1.95 + idx * 0.25, 1.38, 2.05)
       rod.rotation.x = 0.14
       rod.rotation.z = (idx - 2) * 0.04
       g.add(rod)
     })
-    // SIGNATURE PROP 2: Two Blue Bait Cooler Chests & Wooden Fish Crate
-    makeBox(0.75, 0.48, 0.5, toonMat(0x3ea4dc), 1.78, 0.48, 1.88, { parent: g, outline: 0.01 })
-    makeBox(0.78, 0.1, 0.52, toonMat(0xf4f9fc), 1.78, 0.74, 1.88, { parent: g })
-    // SIGNATURE PROP 3: Red-White Lifebuoy Ring mounted on right facade + Rear Coastal Porthole Windows!
-    const buoy = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.1, 8, 14), toonMat(0xe64d3d))
-    buoy.position.set(1.75, 1.72, 1.46)
-    g.add(buoy)
-    addRearDetails(4.4, 2.75, -1.7, 0x2d6d9a, 1)
-    addSign(3.8, 0.62, 2.95, 1.65, '#133d5c', '#7fe5ff', '鱼竿·鱼饵')
-    addPitchedSnowCap(3.45, 1.5, 0, 3.68, -0.15, 1.06, 0.82)
+    // SIGNATURE PROP 2: Blue Bait Cooler Chest out front
+    makeBox(0.75, 0.48, 0.5, toonMat(0x3ea4dc), 1.65, 0.48, 1.98, { parent: g, outline: 0.01 })
+    makeBox(0.78, 0.1, 0.52, toonMat(0xf4f9fc), 1.65, 0.74, 1.98, { parent: g })
+    addSign(3.6, 0.58, 2.95, 1.62, '#133d5c', '#7fe5ff', '鱼竿·鱼饵')
+    addFlatSnow(0.32, 3.82, 4.74, -0.15, 0, 0.07)
 
   // =========================================================================
   // B. 枫岭米粉 / 榕下米粉 — Traditional Southern Chinese Steaming Rice Noodle House!
@@ -609,28 +587,15 @@ export function buildPlaceBuilding(
   // =========================================================================
   } else if (s === 'cafe') {
     labelY = 5.5
-    makeBox(4.3, 3.1, 3.1, toonMat(0x2d4f40), 0, 1.55, -0.2, { parent: g, outline: 0.022 })
-    makeBox(4.6, 0.32, 3.4, toonMat(0x1f382d), 0, 3.24, -0.2, { parent: g, outline: 0.018 })
-    addStripedAwning(g, 4.3, 1.0, 0, 2.35, 1.65, '#2b6149', '#f6ecd8')
-    makeBox(2.9, 1.55, 0.1, winMat, 0, 1.12, 1.38, { parent: g, cast: false })
-    // SIGNATURE PROP: Giant 3D Porcelain Coffee Cup & Saucer on Roof!
-    const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.72, 0.12, 12), toonMat(0xf8f3ea))
-    saucer.position.set(0, 3.46, -0.1)
-    const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.68, 0.54, 0.85, 12), toonMat(0xfff9f0))
-    cup.position.set(0, 3.92, -0.1)
-    const coffee = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 0.08, 12), toonMat(0x52311c))
-    coffee.position.set(0, 4.32, -0.1)
-    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.07, 6, 10, Math.PI), toonMat(0xfff9f0))
-    handle.position.set(0.66, 3.92, -0.1)
-    handle.rotation.z = -Math.PI / 2
-    g.add(saucer, cup, coffee, handle)
+    // Sculta 精雕街角咖啡（凹嵌双连拱窗 + 奶油绿条纹斜雨篷 + 屋顶精雕带柄陶瓷咖啡杯）
+    modelLib.mount(g, 'scu:cafe', { x: 0, y: 0, z: 0.19, inspect: inspectInfo })
     if (isOpen) addSteamStack(g, animProps, 0, 4.5, -0.1, 2)
-    // Outdoor cafe umbrella tables + menu easel + flowers
-    modelLib.mount(g, 'vox:cafe-table', { x: -1.4, y: 0, z: 2.15, scale: 0.75, inspect: inspectInfo })
-    modelLib.mount(g, 'vox:cafe-table', { x: 1.4, y: 0, z: 2.15, scale: 0.75, inspect: inspectInfo })
-    modelLib.mount(g, 'vox:sandwich-board', { x: 0.0, y: 0, z: 2.1, scale: 0.7, inspect: inspectInfo })
-    addSign(3.5, 0.56, 2.75, 1.5, '#1d362a', '#f7d58b', 'CAFE')
-    addFlatSnow(4.38, 3.18, 3.40, -0.2, 0, 0.065)
+    // Outdoor cafe umbrella tables + menu easel
+    modelLib.mount(g, 'vox:cafe-table', { x: -1.45, y: 0, z: 2.38, scale: 0.72, inspect: inspectInfo })
+    modelLib.mount(g, 'vox:cafe-table', { x: 1.45, y: 0, z: 2.38, scale: 0.72, inspect: inspectInfo })
+    modelLib.mount(g, 'vox:sandwich-board', { x: 0.0, y: 0, z: 2.35, scale: 0.68, inspect: inspectInfo })
+    addSign(3.4, 0.54, 2.92, 1.52, '#1d362a', '#f7d58b', 'CAFE')
+    addFlatSnow(4.12, 2.92, 3.38, -0.2, 0, 0.06)
 
   // =========================================================================
   // H. 浅滩奶茶 — Pastel Cream-Pink Boba House + Giant 3D Milk Tea Cup Sculpture!
@@ -767,27 +732,12 @@ export function buildPlaceBuilding(
   // O. 老城电影院 — Vintage Art-Deco Cinema + Illuminated Movie Posters + Marquee!
   // =========================================================================
   } else if (s === 'cinema') {
-    labelY = 5.8
-    makeBox(4.8, 4.3, 3.3, toonMat(0x6e3136), 0, 2.15, -0.15, { parent: g, outline: 0.026 })
-    // Art-deco stepped crown
-    makeBox(5.1, 0.42, 3.6, toonMat(0x471d22), 0, 4.45, -0.15, { parent: g, outline: 0.02 })
-    makeBox(3.4, 0.55, 2.4, toonMat(0x5c272c), 0, 4.88, -0.15, { parent: g })
-    // Glowing projecting marquee canopy
-    makeBox(4.2, 0.36, 1.15, toonMat(0xc43b33), 0, 2.45, 1.88, { parent: g, outline: 0.016 })
-    makeBox(4.26, 0.1, 1.2, new THREE.MeshBasicMaterial({ color: 0xffe47a }), 0, 2.66, 1.88, { parent: g, cast: false })
-    // 3 Vibrant Movie Poster Cases
-    const posterCols = ['#e87842', '#3f84d6', '#d8a63c']
-    posterCols.forEach((c, idx) => {
-      makeBox(0.92, 1.32, 0.1, toonMat(0x2d181a), -1.45 + idx * 1.45, 1.22, 1.54, { parent: g })
-      makeBox(0.78, 1.18, 0.12, new THREE.MeshBasicMaterial({ color: c }), -1.45 + idx * 1.45, 1.22, 1.56, { parent: g, cast: false })
-    })
-    // Red carpet entrance strip + rear brick wall details
-    makeBox(1.4, 0.04, 1.2, toonMat(0xb82e2e), 0, 0.04, 2.1, { parent: g, cast: false })
-    addRearDetails(4.8, 4.3, -1.8, 0x471d22, 2)
-    addSign(4.2, 0.72, 3.55, 1.62, '#3a141a', '#ffd966', 'CINEMA')
-    addFlatSnow(4.90, 3.42, 4.66, -0.15, 0, 0.075)
-    addFlatSnow(3.24, 2.24, 5.155, -0.15, 0, 0.085)
-    addFlatSnow(4.02, 1.02, 2.71, 1.88, 0, 0.065)
+    labelY = 6.2
+    // Sculta 精雕 Art Deco 复古电影院（阶梯金边皇冠顶 + 竖向壁柱 + 拱门厅 + 发光门头 + 屋顶胶片卷盘）
+    modelLib.mount(g, 'scu:cinema', { x: 0, y: 0, z: 0.31, inspect: inspectInfo })
+    addSign(4.0, 0.68, 3.48, 1.62, '#3a141a', '#ffd966', 'CINEMA')
+    addFlatSnow(4.86, 3.38, 4.62, -0.15, 0, 0.07)
+    addFlatSnow(4.06, 1.04, 2.80, 1.96, 0, 0.06)
 
   // =========================================================================
   // P. 福来棋牌室 — 4-Sided Brick Parlor + Red Lanterns + Outdoor Tea Table!
@@ -826,112 +776,41 @@ export function buildPlaceBuilding(
   // =========================================================================
   } else if (s === 'zemu_fashion') {
     labelY = 5.6
-    // 奶油米白墙体 + 深胡桃木底座与挑檐
-    makeBox(4.7, 3.55, 3.2, toonMat(0xf5eee2), 0, 1.78, -0.15, { parent: g, outline: 0.022 })
-    makeBox(4.78, 0.28, 3.28, toonMat(0x6e4e35), 0, 0.14, -0.15, { parent: g })
-    makeBox(5.05, 0.36, 3.58, toonMat(0x5a3e28), 0, 3.68, -0.15, { parent: g, outline: 0.018 })
-    // 标志性「泽木」竖向原木格栅立面装饰条（二层立面）
-    for (let i = -3; i <= 3; i++) {
-      makeBox(0.12, 1.15, 0.14, toonMat(0xa5754a), i * 0.58, 2.86, 1.48, { parent: g })
-    }
-    // 二层暖光试衣间落地窗 + 米杏拉帘轮廓
-    makeBox(2.8, 0.92, 0.1, winMat, 0, 2.86, 1.44, { parent: g, cast: false })
-    makeBox(0.65, 0.92, 0.12, toonMat(0xe6d2b5), -1.05, 2.86, 1.45, { parent: g, cast: false })
-    makeBox(0.65, 0.92, 0.12, toonMat(0xe6d2b5), 1.05, 2.86, 1.45, { parent: g, cast: false })
-    // 一层超大落地时尚玻璃橱窗（左侧挂衣架 + 右侧阶梯鞋履陈列架）
-    makeBox(3.75, 1.55, 0.12, toonMat(0x4a3525), 0, 1.05, 1.46, { parent: g })
-    makeBox(3.55, 1.38, 0.14, isOpen ? new THREE.MeshBasicMaterial({ color: 0xfff0cc }) : toonMat(0x3a4458), 0, 1.05, 1.48, {
-      parent: g,
-      cast: false,
-    })
-    // 入口木框雨篷
-    makeBox(4.65, 0.16, 0.85, toonMat(0x8e623d), 0, 2.02, 1.78, { parent: g, outline: 0.012 })
-    // 橱窗前突出式服装挂杆（4件原木色系/雾霾蓝大衣）
-    makeBox(1.55, 0.06, 0.06, toonMat(0x3c3430), -1.05, 1.42, 1.72, { parent: g })
-    ;[0xc99c6e, 0x6f8fa8, 0xe8dfd0, 0x748f6e].forEach((col, i) => {
-      makeBox(0.28, 0.68, 0.14, toonMat(col), -1.55 + i * 0.34, 1.05, 1.72, { parent: g })
-    })
-    // 右侧阶梯鞋履陈列架（红/白/焦糖微缩鞋靴）
-    makeBox(1.25, 0.42, 0.36, toonMat(0xb88656), 1.15, 0.44, 1.74, { parent: g })
-    makeBox(1.1, 0.28, 0.24, toonMat(0xcfa070), 1.15, 0.78, 1.68, { parent: g })
-    ;[0xffffff, 0xb8523e, 0x3b485c].forEach((sc, i) => {
-      makeBox(0.22, 0.14, 0.28, toonMat(sc), 0.78 + i * 0.36, 0.72, 1.78, { parent: g })
-      makeBox(0.22, 0.16, 0.24, toonMat(i === 1 ? 0xd9a86c : 0xf4f0e8), 0.78 + i * 0.36, 0.98, 1.68, { parent: g })
-    })
-    // 门口时尚立牌 + 原木花箱 + 360° 背面窗户细节
-    modelLib.mount(g, 'vox:sandwich-board', { x: -2.05, y: 0, z: 1.95, scale: 0.68, inspect: inspectInfo })
-    addWindowFlowerBox(g, 1.65, 0, 2.02, 0, 'warm')
-    addRearDetails(4.7, 3.55, -1.75, 0x6e4e35, 2)
-    addSign(3.7, 0.6, 2.38, 1.62, '#4a311e', '#f5dca4', '服饰·鞋履·试衣')
-    // 主顶与入口雨篷双层贴合积雪
-    addFlatSnow(4.86, 3.40, 3.86, -0.15, 0, 0.085)
-    addFlatSnow(4.48, 0.72, 2.10, 1.78, 0, 0.06)
+    // Sculta 精雕「泽木服饰」侘寂原木精品店（深凹落地大衣橱窗 + 鞋架 + 11根柚木竖格栅 + 试衣帷帘 + 天窗）
+    modelLib.mount(g, 'scu:zemu-fashion', { x: 0, y: 0, z: 0.14, inspect: inspectInfo })
+    modelLib.mount(g, 'vox:sandwich-board', { x: -2.08, y: 0, z: 2.02, scale: 0.66, inspect: inspectInfo })
+    addWindowFlowerBox(g, 1.72, 0, 2.05, 0, 'warm')
+    addSign(3.6, 0.56, 2.38, 1.82, '#4a311e', '#f5dca4', '服饰·鞋履·试衣')
+    // 避让天窗的双翼屋顶雪 + 入口雨篷贴合雪
+    addFlatSnow(1.38, 3.24, 3.89, -0.15, -1.68, 0.07)
+    addFlatSnow(1.38, 3.24, 3.89, -0.15, 1.68, 0.07)
+    addFlatSnow(4.48, 0.74, 2.19, 1.78, 0, 0.055)
 
   // =========================================================================
   // R. 旧书店 — Warm Timber Literary Bookshop + Bookshelf Window + Outdoor Newsstand!
   // =========================================================================
   } else if (s === 'bookstore') {
-    labelY = 5.2
-    makeBox(4.3, 3.0, 3.1, toonMat(0xeedcc2), 0, 1.5, -0.15, { parent: g, outline: 0.022 })
-    // Pitched warm brown wooden gable roof
-    const gable = new THREE.Mesh(new THREE.ConeGeometry(3.4, 1.35, 4), toonMat(0x745036))
-    gable.position.set(0, 3.68, -0.15)
-    gable.rotation.y = Math.PI / 4
-    gable.scale.set(1.06, 1, 0.82)
-    gable.castShadow = true
-    addOutline(gable, 0.018)
-    g.add(gable)
-    // Glowing wall-to-wall bookshelf showcase window
-    makeBox(2.7, 1.55, 0.1, new THREE.MeshBasicMaterial({ map: makeShelfTex(22) }), -0.45, 1.08, 1.44, { parent: g, cast: false })
-    makeBox(0.95, 1.85, 0.12, toonMat(0x5e3c24), 1.35, 0.94, 1.44, { parent: g })
-    // Outdoor secondhand book stand + cozy bench
+    labelY = 5.4
+    // Sculta 精雕旧书店（真实悬挑双坡木瓦顶 + 阁楼老虎窗 + 红砖烟囱 + 凹嵌多层实体旧书橱窗）
+    modelLib.mount(g, 'scu:bookstore', { x: 0, y: 0, z: -0.15, inspect: inspectInfo })
     modelLib.mount(g, 'vox:newsstand', { x: -1.45, y: 0, z: 2.05, scale: 0.62, inspect: inspectInfo })
     modelLib.mount(g, 'vox:bench', { x: 1.25, y: 0, z: 2.05, scale: 0.66, inspect: inspectInfo })
-    addSign(3.4, 0.56, 2.55, 1.54, '#4c3220', '#f4cc84', '旧书·连环画')
-    addPitchedSnowCap(3.4, 1.35, 0, 3.68, -0.15, 1.06, 0.82)
+    addSign(3.3, 0.54, 2.55, 1.56, '#4c3220', '#f4cc84', '旧书·连环画')
+    addFlatSnow(4.86, 0.28, 4.68, -0.15, 0, 0.07)
 
   // =========================================================================
   // S. 南枝花坊 — Translucent Botanical Glass Conservatory + 4 Overflowing Flowerbeds!
   // =========================================================================
   } else if (s === 'flowers') {
-    labelY = 4.6
-    // Brick base plinth + Mint-tinted Glass Greenhouse Walls & Pitched Glass Roof!
-    makeBox(4.4, 0.72, 3.2, toonMat(0xeedcc8), 0, 0.36, -0.15, { parent: g, outline: 0.018 })
-    makeBox(
-      4.2,
-      2.15,
-      3.0,
-      new THREE.MeshToonMaterial({ color: 0xcbf2e2, transparent: true, opacity: 0.55, gradientMap: toonMat(0xffffff).gradientMap }),
-      0,
-      1.78,
-      -0.15,
-      { parent: g, cast: false }
-    )
-    // White conservatory ribs
-    for (const fx of [-2.1, -0.7, 0.7, 2.1]) {
-      makeBox(0.1, 2.2, 0.1, toonMat(0xfaf8f2), fx, 1.8, 1.36, { parent: g })
-    }
-    const glassRoof = new THREE.Mesh(
-      new THREE.ConeGeometry(3.25, 1.25, 4),
-      new THREE.MeshToonMaterial({ color: 0xb6ecd8, transparent: true, opacity: 0.65, gradientMap: toonMat(0xffffff).gradientMap })
-    )
-    glassRoof.position.set(0, 3.48, -0.15)
-    glassRoof.rotation.y = Math.PI / 4
-    glassRoof.scale.set(1.06, 1, 0.82)
-    g.add(glassRoof)
-    // Lush indoor blooms visible inside greenhouse
-    for (const [bx, bz, bc] of [[-1.1, 0, 0xf2789b], [0, -0.3, 0x62b86a], [1.1, 0.1, 0xffd25a]] as const) {
-      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.55, 0), toonMat(bc))
-      bush.position.set(bx, 1.15, bz)
-      g.add(bush)
-    }
+    labelY = 4.9
+    // Sculta 精雕维多利亚式拱形薄荷玻璃温室（倒角砖砌矮墙 + 5道白色铁艺拱肋 + 拱门玻璃门廊 + 室内花丛）
+    modelLib.mount(g, 'scu:flowers', { x: 0, y: 0, z: 0.07, inspect: inspectInfo })
     // 3 Voxel flower planters bursting with blooms out front!
-    modelLib.mount(g, 'vox:flower-planter', { x: -1.5, y: 0, z: 1.9, scale: 0.78, inspect: inspectInfo })
-    modelLib.mount(g, 'vox:flower-planter', { x: 0.0, y: 0, z: 1.9, scale: 0.78, inspect: inspectInfo })
-    modelLib.mount(g, 'vox:flower-planter', { x: 1.5, y: 0, z: 1.9, scale: 0.78, inspect: inspectInfo })
-    addSign(3.4, 0.56, 2.72, 1.5, '#2b6a4e', '#ffd4e6', '鲜花·盆栽')
-    // 温室尖顶顶部轻薄霜雪帽（保留通透薄荷玻璃檐边）
-    addPitchedSnowCap(2.9, 1.05, 0, 3.58, -0.15, 1.04, 0.8)
+    modelLib.mount(g, 'vox:flower-planter', { x: -1.55, y: 0, z: 2.12, scale: 0.74, inspect: inspectInfo })
+    modelLib.mount(g, 'vox:flower-planter', { x: 0.0, y: 0, z: 2.28, scale: 0.72, inspect: inspectInfo })
+    modelLib.mount(g, 'vox:flower-planter', { x: 1.55, y: 0, z: 2.12, scale: 0.74, inspect: inspectInfo })
+    addSign(3.3, 0.54, 2.75, 1.72, '#2b6a4e', '#ffd4e6', '鲜花·盆栽')
+    addFlatSnow(4.36, 0.55, 4.18, -0.15, 0, 0.065)
 
   // =========================================================================
   // T. 车行 / 铁马修车铺 — Steel Garage Workshop + Lined-Up Bicycles, Scooters & Moto!
@@ -1087,23 +966,11 @@ export function buildPlaceBuilding(
   // AC. 暖潮洗浴中心 — Coastal Japanese Sento Bathhouse + Blue "汤" Noren + Steam Chimney!
   // =========================================================================
   } else if (s === 'bathhouse') {
-    labelY = 5.6
-    makeBox(4.6, 3.1, 3.3, toonMat(0xf4ead8), 0, 1.55, -0.1, { parent: g, outline: 0.022 })
-    // Deep indigo coastal tiled roof
-    const bRoof = new THREE.Mesh(new THREE.ConeGeometry(3.6, 1.4, 4), toonMat(0x2c4b6e))
-    bRoof.position.set(0, 3.8, -0.1)
-    bRoof.rotation.y = Math.PI / 4
-    bRoof.scale.set(1.08, 1, 0.85)
-    bRoof.castShadow = true
-    addOutline(bRoof, 0.018)
-    g.add(bRoof)
-    // Tall red-brick bathhouse chimney puffing generous cozy steam!
-    const chim = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 3.2, 10), toonMat(0xa64e3d))
-    chim.position.set(1.75, 4.1, -0.85)
-    chim.castShadow = true
-    g.add(chim)
-    addSteamStack(g, animProps, 1.75, 5.85, -0.85, 4)
-    // SIGNATURE PROP: Indigo "汤" Noren Entrance Curtain!
+    labelY = 5.9
+    // Sculta 精雕日式汤屋（起翘靛蓝歇山顶 + 双满月圆窗 + 唐破风门廊 + 砖砌铁箍大烟囱）
+    modelLib.mount(g, 'scu:bathhouse', { x: 0, y: 0, z: 0.07, inspect: inspectInfo })
+    addSteamStack(g, animProps, 1.75, 5.92, -0.85, 4)
+    // SIGNATURE PROP: Indigo "汤" Noren Entrance Curtain tucked right under the curved entrance canopy!
     const norenTex = canvasTex(192, 96, (ctx) => {
       ctx.fillStyle = '#244b7a'
       ctx.fillRect(0, 0, 192, 96)
@@ -1116,11 +983,11 @@ export function buildPlaceBuilding(
       ctx.textBaseline = 'middle'
       ctx.fillText('汤', 96, 52)
     })
-    makeBox(2.2, 1.1, 0.1, new THREE.MeshBasicMaterial({ map: norenTex }), 0, 1.48, 1.62, { parent: g, cast: false })
-    addLantern(g, -1.55, 1.95, 1.75, 0xffd074, true)
-    addLantern(g, 1.55, 1.95, 1.75, 0xffd074, true)
-    addSign(3.8, 0.6, 2.75, 1.66, '#1c3b62', '#8ce0ff', '24H 暖汤')
-    addPitchedSnowCap(3.6, 1.4, 0, 3.8, -0.1, 1.08, 0.85)
+    makeBox(1.98, 0.96, 0.08, new THREE.MeshBasicMaterial({ map: norenTex }), 0, 1.62, 1.62, { parent: g, cast: false })
+    addLantern(g, -1.35, 2.02, 1.95, 0xffd074, true)
+    addLantern(g, 1.35, 2.02, 1.95, 0xffd074, true)
+    addSign(3.6, 0.56, 2.95, 1.95, '#1c3b62', '#8ce0ff', '24H 暖汤')
+    addFlatSnow(2.78, 0.42, 4.58, -0.1, 0, 0.08)
 
   // =========================================================================
   // AD. 拾力健身 (3 Distinct Branches: Residential / Seaside Pool / Campus Climbing Wall!)
@@ -1431,19 +1298,14 @@ export function buildPlaceBuilding(
     makeBox(1.4, 1.65, 1.4, toonMat(0xb88454), 2.8, 0.9, -1.3, { parent: g, outline: 0.014 })
     addSign(2.8, 0.5, 1.25, 2.35, '#466c36', '#f2e894', '租地种菜')
   } else if (s === 'hanfu') {
-    labelY = 5.0
-    makeBox(5.2, 0.2, 4.0, toonMat(0xd6c8b6), 0, 0.1, 0, { parent: g })
-    makeBox(4.2, 2.6, 2.9, toonMat(0xf5ead8), 0, 1.45, -0.25, { parent: g, outline: 0.02 })
-    // Traditional upturned slate roof + red columns + pink plum blossom tree!
-    makeBox(5.0, 0.34, 3.6, toonMat(0x4c5e6e), 0, 2.92, -0.25, { parent: g, outline: 0.018 })
-    makeBox(3.8, 0.38, 2.6, toonMat(0x5b6e80), 0, 3.26, -0.25, { parent: g })
-    for (const cx of [-1.85, 1.85]) makeBox(0.22, 2.6, 0.22, toonMat(0xa63a30), cx, 1.45, 1.28, { parent: g })
-    addStylizedTree(g, 2.05, 0.18, 1.38, 'plum', 0.82, { planter: true })
-    addLantern(g, -1.3, 2.35, 1.45, 0xff8a96, isOpen)
-    addLantern(g, 1.3, 2.35, 1.45, 0xff8a96, isOpen)
-    addSign(3.4, 0.56, 2.52, 1.4, '#66242c', '#ffd6e2', '汉服·写真')
-    addFlatSnow(4.82, 3.42, 3.09, -0.25, 0, 0.075)
-    addFlatSnow(3.64, 2.44, 3.45, -0.25, 0, 0.085)
+    labelY = 5.3
+    // Sculta 精雕古风重檐亭阁（青石台基 + 朱红圆柱 + 镂空月亮门 + 双层起翘黛青飞檐 + 金脊）
+    modelLib.mount(g, 'scu:hanfu', { x: 0, y: 0, z: 0.08, inspect: inspectInfo })
+    addStylizedTree(g, 2.35, 0.12, 1.58, 'plum', 0.82, { planter: true })
+    addLantern(g, -1.45, 2.35, 1.58, 0xff8a96, isOpen)
+    addLantern(g, 1.45, 2.35, 1.58, 0xff8a96, isOpen)
+    addSign(3.2, 0.52, 2.66, 1.52, '#66242c', '#ffd6e2', '汉服·写真')
+    addFlatSnow(2.42, 0.34, 4.46, -0.18, 0, 0.075)
   } else if (s === 'mountain_gate') {
     labelY = 4.6
     makeBox(0.32, 3.1, 0.32, toonMat(0xa83e30), -1.65, 1.55, 0, { parent: g })
@@ -1612,44 +1474,22 @@ export function buildPlaceBuilding(
     addSign(2.6, 0.48, 2.22, 1.45, '#58201a', '#f7d87e', '观景台')
     addPitchedSnowCap(2.8, 1.25, 0, 2.98, 0, 1, 1, 8, 0)
   } else if (s === 'temple') {
-    labelY = 5.0
-    // 延伸石砌山体护基，防止边缘悬空
+    labelY = 5.4
+    // 延伸石砌山体护基，防止山顶边缘悬空
     makeBox(5.0, 1.6, 4.0, toonMat(0x9a9387), 0, -0.78, 0, { parent: g })
-    makeBox(4.8, 0.44, 3.8, toonMat(0xd4c4ae), 0, 0.22, 0, { parent: g })
-    makeBox(4.0, 2.5, 2.8, toonMat(0xe8b46e), 0, 1.62, -0.2, { parent: g, outline: 0.02 })
-    makeBox(4.8, 0.4, 3.5, toonMat(0x4a5b6c), 0, 3.05, -0.2, { parent: g, outline: 0.018 })
-    makeBox(3.6, 0.36, 2.4, toonMat(0x5c6e80), 0, 3.4, -0.2, { parent: g })
-    // Smoking bronze incense burner in courtyard
-    const censer = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.3, 0.55, 8), toonMat(0x8a6d42))
-    censer.position.set(0, 0.72, 1.55)
-    g.add(censer)
+    // Sculta 精雕山顶古刹（花岗岩台阶 + 朱漆廊柱大殿 + 双层飞檐金脊 + 庭院精雕青铜香炉）
+    modelLib.mount(g, 'scu:temple', { x: 0, y: 0, z: 0.16, inspect: inspectInfo })
     addSteamStack(g, animProps, 0, 1.08, 1.55, 2)
-    addSign(2.8, 0.52, 2.58, 1.36, '#642016', '#ffd96e', '上香·求签')
-    addFlatSnow(4.62, 3.32, 3.25, -0.2, 0, 0.08)
-    addFlatSnow(3.44, 2.24, 3.58, -0.2, 0, 0.09)
+    addSign(2.8, 0.50, 2.66, 1.44, '#642016', '#ffd96e', '上香·求签')
+    addFlatSnow(2.30, 0.36, 4.58, -0.18, 0, 0.08)
 
   // =========================================================================
   // AL. Coastal Landmarks & Newtown Construction Zone!
   // =========================================================================
   } else if (s === 'lighthouse') {
-    labelY = 10.2
-    const rock = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.4, 1.4, 9), toonMat(0x7c8692))
-    rock.position.y = 0.6
-    rock.castShadow = true
-    const t1 = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.25, 2.8, 12), toonMat(0xf8f3ea))
-    t1.position.y = 2.6
-    t1.castShadow = true
-    const t2 = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.95, 2.1, 12), toonMat(0xd84638))
-    t2.position.y = 5.05
-    t2.castShadow = true
-    const t3 = new THREE.Mesh(new THREE.CylinderGeometry(0.64, 0.78, 1.9, 12), toonMat(0xf8f3ea))
-    t3.position.y = 7.05
-    t3.castShadow = true
-    const lantern = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.95, 12), new THREE.MeshBasicMaterial({ color: 0xffe896 }))
-    lantern.position.y = 8.45
-    const cap = new THREE.Mesh(new THREE.ConeGeometry(0.82, 1.05, 12), toonMat(0xc43c30))
-    cap.position.y = 9.42
-    g.add(rock, t1, t2, t3, lantern, cap)
+    labelY = 10.8
+    // Sculta 精雕海湾灯塔（多面礁石基座 + 八角石台 + 凹嵌红木拱门 + 三扇螺旋圆窗 + 12柱环形观景廊 + 8柱灯室 + 铜穹顶）
+    modelLib.mount(g, 'scu:lighthouse', { x: 0, y: 0, z: 0, inspect: inspectInfo })
     // Rotating Volumetric Lighthouse Light Beam (narrow at lantern, flaring smoothly outward & fading out!)
     const beamAlphaTex = canvasTex(32, 128, (ctx, w, h) => {
       // Cylinder UV v=1 is top (+Y, at lantern), v=0 is bottom (-Y, far end)
@@ -1661,7 +1501,7 @@ export function buildPlaceBuilding(
       ctx.fillRect(0, 0, w, h)
     })
     const beamPivot = new THREE.Group()
-    beamPivot.position.set(0, 8.45, 0)
+    beamPivot.position.set(0, 8.55, 0)
     const beamCone = new THREE.Mesh(
       new THREE.CylinderGeometry(0.42, 3.1, 14.5, 16, 1, true),
       new THREE.MeshBasicMaterial({
@@ -1677,8 +1517,8 @@ export function buildPlaceBuilding(
     beamCone.position.x = 7.25
     beamPivot.add(beamCone)
     g.add(beamPivot)
-    animProps.push({ kind: 'beam', obj: beamPivot, baseY: 8.45, phase: 0 })
-    makeGlowSprite(0xffe69c, 5.4, 0, 8.45, 0, 0.6, g)
+    animProps.push({ kind: 'beam', obj: beamPivot, baseY: 8.55, phase: 0 })
+    makeGlowSprite(0xffe69c, 5.4, 0, 8.55, 0, 0.6, g)
   } else if (s === 'beach_pier') {
     labelY = 3.8
     // Stone breakwater & wooden fishing jetty extending east into the turquoise bay!
