@@ -1,0 +1,23 @@
+# 家装 · 双门原木冠顶大衣柜（Home Wardrobe）
+# 正面 -Y（导出 glTF 为 +Z），宽 1.75m 深 0.82m 高 2.28m
+
+body = box(1.72, 0.78, 2.18, at=(0, 0, 0), z0=0.04)
+  | bevel("vertical", 0.03, segs=1)
+  | cut(box(0.72, 0.10, 1.38, at=(-0.41, -0.38, 0), z0=0.68))
+  | cut(box(0.72, 0.10, 1.38, at=(0.41, -0.38, 0), z0=0.68))
+  | cut(box(1.52, 0.10, 0.42, at=(0, -0.38, 0), z0=0.16))
+  | mat("wardrobe_walnut", color=(0.64, 0.44, 0.28), roughness=0.72)
+
+crown = box(1.84, 0.88, 0.12, at=(0, -0.02, 0), z0=2.18)
+  | bevel("top_rim", 0.03, segs=1)
+  | mat("wardrobe_crown", color=(0.54, 0.36, 0.22), roughness=0.72)
+
+doors = box(0.66, 0.06, 1.32, at=(-0.41, -0.36, 0), z0=0.71)
+  | add(box(0.66, 0.06, 1.32, at=(0.41, -0.36, 0), z0=0.71))
+  | add(box(1.46, 0.06, 0.36, at=(0, -0.36, 0), z0=0.19))
+  | mat("wardrobe_oak", color=(0.74, 0.54, 0.36), roughness=0.70)
+
+handles = sphere(0.045, segs=10, at=(-0.14, -0.43, 1.32))
+  | add(sphere(0.045, segs=10, at=(0.14, -0.43, 1.32)))
+  | add(box(0.28, 0.05, 0.04, at=(0, -0.42, 0), z0=0.35))
+  | mat("wardrobe_brass", color=(0.90, 0.74, 0.38), metallic=0.75, roughness=0.32)

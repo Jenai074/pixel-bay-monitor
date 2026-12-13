@@ -1,0 +1,18 @@
+# 家装 · 软萌垂耳小兔子玩偶（Home Bunny Plushie）
+body = sphere(0.16, segs=12, at=(0, 0, 0.16))
+  | scale(0.95, 0.92, 1.12)
+  | mat("bunny_cream", color=(0.99, 0.94, 0.89), roughness=0.92)
+
+head = sphere(0.135, segs=12, at=(0, -0.02, 0.36))
+  | mat("bunny_head", color=(0.99, 0.94, 0.89), roughness=0.92)
+
+ears = (sphere(0.055, segs=10) | scale(0.75, 0.65, 2.2) | rot(0, -16, 0) | move(-0.075, -0.01, 0.52))
+  | add(sphere(0.055, segs=10) | scale(0.75, 0.65, 2.2) | rot(0, 16, 0) | move(0.075, -0.01, 0.52))
+  | mat("bunny_ears", color=(0.99, 0.93, 0.88), roughness=0.92)
+
+ribbon = box(0.12, 0.05, 0.05, at=(0, -0.11, 0), z0=0.25)
+  | mat("bunny_bow", color=(0.95, 0.56, 0.68), roughness=0.75)
+
+eyes = sphere(0.02, segs=8, at=(-0.05, -0.14, 0.38))
+  | add(sphere(0.02, segs=8, at=(0.05, -0.14, 0.38)))
+  | mat("bunny_eyes", color=(0.20, 0.15, 0.16), roughness=0.2)

@@ -1,0 +1,36 @@
+# 家装 · 圆角复古双门奶油冰箱（Home Fridge）
+# 正面 -Y（导出 glTF 为 +Z），尺寸 1.05 × 0.96 × 2.15m
+
+body = box(1.04, 0.92, 2.08, at=(0, 0, 0), z0=0.06)
+  | bevel("all", 0.08, segs=2)
+  | mat("fridge_cream", color=(0.95, 0.97, 0.98), roughness=0.35)
+
+feet = cyl(0.06, 0.08, segs=8, at=(-0.38, -0.32, 0), z0=0)
+  | add(cyl(0.06, 0.08, segs=8, at=(0.38, -0.32, 0), z0=0))
+  | add(cyl(0.06, 0.08, segs=8, at=(-0.38, 0.32, 0), z0=0))
+  | add(cyl(0.06, 0.08, segs=8, at=(0.38, 0.32, 0), z0=0))
+  | mat("fridge_feet", color=(0.45, 0.48, 0.52), roughness=0.6)
+
+# 上下双门凸起面板（复古圆角门）
+door_top = box(0.96, 0.08, 0.66, at=(0, -0.47, 0), z0=1.42)
+  | bevel("all", 0.03, segs=1)
+  | mat("fridge_door_t", color=(0.97, 0.98, 0.99), roughness=0.30)
+
+door_bot = box(0.96, 0.08, 1.24, at=(0, -0.47, 0), z0=0.14)
+  | bevel("all", 0.03, segs=1)
+  | mat("fridge_door_b", color=(0.97, 0.98, 0.99), roughness=0.30)
+
+# 镀铬弧形把手（上下门各一）
+handle_top = box(0.06, 0.10, 0.36, at=(-0.34, -0.54, 0), z0=1.56)
+  | bevel("all", 0.02, segs=1)
+  | mat("fridge_chrome_t", color=(0.78, 0.82, 0.86), metallic=0.8, roughness=0.25)
+
+handle_bot = box(0.06, 0.10, 0.46, at=(-0.34, -0.54, 0), z0=0.84)
+  | bevel("all", 0.02, segs=1)
+  | mat("fridge_chrome_b", color=(0.78, 0.82, 0.86), metallic=0.8, roughness=0.25)
+
+# 可爱冰箱贴便签（黄/粉/薄荷）
+note_1 = box(0.18, 0.02, 0.18, at=(0.18, -0.52, 0), z0=1.68)
+  | mat("fridge_note_y", color=(0.98, 0.86, 0.44), roughness=0.8)
+note_2 = box(0.16, 0.02, 0.16, at=(0.04, -0.52, 0), z0=1.52)
+  | mat("fridge_note_p", color=(0.96, 0.66, 0.72), roughness=0.8)

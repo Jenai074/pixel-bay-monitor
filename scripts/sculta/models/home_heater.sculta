@@ -1,0 +1,17 @@
+# 家装 · 壁挂式圆角热水器（Home Heater）+ 粉色小猪存钱罐 + 复古收音机 + 小兔子玩偶
+# 此文件为热水器（0.76 × 0.38 × 1.10m）
+
+shell_body = box(0.74, 0.34, 0.92, at=(0, 0, 0), z0=0.22)
+  | bevel("all", 0.07, segs=2)
+  | mat("heater_white", color=(0.96, 0.97, 0.99), roughness=0.35)
+
+display_box = box(0.30, 0.04, 0.14, at=(0, -0.17, 0), z0=0.52)
+  | mat("heater_lcd", color=(0.18, 0.24, 0.30), roughness=0.25)
+
+temp_glow = box(0.18, 0.02, 0.07, at=(0, -0.19, 0), z0=0.55)
+  | mat("heater_glow", color=(0.98, 0.62, 0.32), emissive=(0.96, 0.52, 0.22), emissive_strength=1.2)
+
+pipes = cyl(0.028, 0.24, segs=8, at=(-0.18, 0.0, 0), z0=0.0)
+  | add(cyl(0.028, 0.24, segs=8, at=(0.0, 0.0, 0), z0=0.0))
+  | add(cyl(0.028, 0.24, segs=8, at=(0.18, 0.0, 0), z0=0.0))
+  | mat("heater_pipes", color=(0.72, 0.76, 0.80), metallic=0.75, roughness=0.35)

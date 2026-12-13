@@ -1,0 +1,75 @@
+# 浅滩奶茶（Pastel Boba Tea House — 老城区/住宅区人气奶茶铺）
+# 坐标系：Z-up，-Y 为正面（导出 glTF 为 +Z），宽 4.2m 深 3.1m，屋顶带精雕波霸奶茶大杯
+
+plinth = box(4.30, 3.18, 0.22, at=(0, 0.15, 0), z0=0)
+  | mat("tea_plinth", color=(0.94, 0.88, 0.84), roughness=0.82)
+
+_counter_win = box(2.10, 0.55, 1.32, at=(-0.48, -1.32, 0), z0=0.78)
+_door_cut = box(0.88, 0.55, 1.84, at=(1.25, -1.32, 0), z0=0.22)
+_side_win = cyl(0.45, 0.45, segs=14, axis=x, at=(-2.05, 0.15, 1.52))
+
+walls = box(4.20, 3.06, 2.86, at=(0, 0.15, 0), z0=0.22)
+  | bevel("vertical", 0.10, segs=1)
+  | cut(_counter_win)
+  | cut(_door_cut)
+  | cut(_side_win)
+  | mat("tea_cream", color=(0.99, 0.94, 0.91), roughness=0.78)
+
+# 粉樱色立体檐冠（倒角微翘屋檐）
+roof_cap = box(4.52, 3.38, 0.36, at=(0, 0.15, 0), z0=3.06)
+  | bevel("top_rim", 0.08, segs=1)
+  | mat("tea_pink_roof", color=(0.96, 0.72, 0.78), roughness=0.68)
+
+# 点单窗外挑木吧台 + 发光点单橱窗 + 暖粉条纹雨篷
+bar_shelf = box(2.36, 0.38, 0.10, at=(-0.48, -1.52, 0), z0=0.74)
+  | mat("tea_bar_wood", color=(0.82, 0.62, 0.45), roughness=0.72)
+
+win_glow = box(2.02, 0.08, 1.26, at=(-0.48, -1.16, 0), z0=0.81)
+  | add(cyl(0.41, 0.08, segs=14, axis=x, at=(-1.96, 0.15, 1.52)))
+  | mat("tea_glow", color=(1.0, 0.94, 0.78), emissive=(1.0, 0.86, 0.56), emissive_strength=1.05)
+
+door_pink = box(0.82, 0.10, 1.80, at=(1.25, -1.22, 0), z0=0.22)
+  | mat("tea_door", color=(0.92, 0.62, 0.70), roughness=0.70)
+
+awning = extrude2d([
+  (0.0, 0.0),
+  (0.0, 0.42),
+  (-0.85, 0.12),
+  (-0.85, 0.0)
+], -2.05, 2.05)
+  | rot(90, 0, 0)
+  | rot(0, 0, 90)
+  | move(0, -1.36, 2.18)
+  | mat("tea_awning", color=(0.95, 0.58, 0.68), roughness=0.75)
+
+# 屋顶标志雕塑：精雕巨型波霸奶茶杯（渐缩奶茶杯 + 珍珠底 + 穹顶透明杯盖 + 粗斜吸管！）
+boba_cup = revolve([
+  (0.0, 3.42),
+  (0.46, 3.42),
+  (0.62, 4.46),
+  (0.66, 4.52),
+  (0.66, 4.58),
+  (0.0, 4.58)
+], segs=18)
+  | move(0, 0.10, 0)
+  | mat("boba_milk_tea", color=(0.93, 0.76, 0.56), roughness=0.45)
+
+boba_pearls = sphere(0.11, segs=8, at=(0, 0.10, 3.58))
+  | pattern_radial(8, r=0.44, axis=z)
+  | move(0, 0.10, 0)
+  | mat("boba_dark", color=(0.20, 0.12, 0.10), roughness=0.35)
+
+boba_lid = revolve([
+  (0.0, 4.58),
+  (0.62, 4.58),
+  (0.54, 4.82),
+  (0.32, 4.98),
+  (0.0, 5.04)
+], segs=18)
+  | move(0, 0.10, 0)
+  | mat("boba_dome_lid", color=(0.98, 0.96, 0.98), alpha=0.55, roughness=0.2)
+
+boba_straw = cyl(0.075, 0.92, segs=10)
+  | rot(0, 14, 0)
+  | move(0.14, 0.10, 5.10)
+  | mat("boba_straw_mint", color=(0.32, 0.80, 0.68), roughness=0.45)

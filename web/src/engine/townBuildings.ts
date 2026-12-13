@@ -466,39 +466,19 @@ export function buildPlaceBuilding(
   // B. 枫岭米粉 / 榕下米粉 — Traditional Southern Chinese Steaming Rice Noodle House!
   // =========================================================================
   } else if (s === 'rice_noodle') {
-    labelY = 5.1
-    // Warm timber & cream 2-story noodle shop
-    makeBox(4.5, 2.8, 3.2, toonMat(0xf7ead4), 0, 1.4, -0.1, { parent: g, outline: 0.022 })
-    // Dark wood corner columns
-    for (const cx of [-2.18, 2.18]) {
-      makeBox(0.24, 2.8, 0.24, toonMat(0x6e4128), cx, 1.4, 1.48, { parent: g })
-    }
-    // Curved grey-terracotta tiered Chinese pitched eaves
-    makeBox(5.1, 0.32, 3.85, toonMat(0x525e6d), 0, 2.95, -0.1, { parent: g, outline: 0.018 })
-    makeBox(4.1, 0.45, 2.85, toonMat(0x606e7e), 0, 3.3, -0.1, { parent: g, outline: 0.014 })
-    makeBox(4.3, 0.16, 0.24, toonMat(0xc9623c), 0, 3.58, -0.1, { parent: g })
-    // Lattice serving window & warm wood door
-    makeBox(2.0, 1.25, 0.1, winMat, -0.75, 1.35, 1.52, { parent: g, cast: false })
-    makeBox(0.95, 1.9, 0.12, toonMat(0x8a4d2c), 1.2, 0.96, 1.52, { parent: g })
-    // SIGNATURE PROP 1: Steaming Soup Broth Boiler Stove right at entrance!
-    makeBox(0.9, 0.85, 0.72, toonMat(0xa8523a), -1.45, 0.42, 1.92, { parent: g, outline: 0.012 })
-    const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.3, 0.36, 10), toonMat(0xd4dce4))
-    pot.position.set(-1.45, 0.98, 1.92)
-    g.add(pot)
-    if (isOpen) addSteamStack(g, animProps, -1.45, 1.25, 1.92, 3)
-    // SIGNATURE PROP 2: Outdoor rustic wood dining table + 2 stools!
-    makeBox(1.1, 0.62, 0.7, toonMat(0xb67b48), 0.75, 0.31, 2.15, { parent: g, outline: 0.01 })
-    makeBox(0.34, 0.38, 0.34, toonMat(0x9a6236), 0.05, 0.19, 2.15, { parent: g })
-    makeBox(0.34, 0.38, 0.34, toonMat(0x9a6236), 1.45, 0.19, 2.15, { parent: g })
-    // SIGNATURE PROP 3: Hanging glowing lanterns & Vertical "米粉" flag banner!
-    addLantern(g, -1.9, 2.38, 1.78, 0xf28c38, isOpen)
-    addLantern(g, 1.9, 2.38, 1.78, 0xf28c38, isOpen)
+    labelY = 5.8
+    // Sculta 精雕中式木构米粉馆（青灰悬挑大瓦檐 + 暖光格子窗 + 屋顶青花大瓷碗与红漆双筷雕塑）
+    modelLib.mount(g, 'scu:noodle', { x: 0, y: 0, z: -0.05, inspect: inspectInfo })
+    // 门前保留复古木质汤粉餐桌与长凳 + 沸腾高汤锅热气
+    if (isOpen) addSteamStack(g, animProps, 0, 4.86, -0.1, 3)
+    makeBox(1.1, 0.62, 0.7, toonMat(0xb67b48), 0.78, 0.31, 2.18, { parent: g, outline: 0.01 })
+    makeBox(0.34, 0.38, 0.34, toonMat(0x9a6236), 0.08, 0.19, 2.18, { parent: g })
+    makeBox(0.34, 0.38, 0.34, toonMat(0x9a6236), 1.48, 0.19, 2.18, { parent: g })
+    addLantern(g, -1.92, 2.45, 1.72, 0xf28c38, isOpen)
+    addLantern(g, 1.92, 2.45, 1.72, 0xf28c38, isOpen)
     addVerticalBanner(g, '米粉', 2.48, 1.95, 1.35, '#a82a20', '#ffe388')
-    addRearDetails(4.5, 2.8, -1.7, 0x6e4128, 1)
-    addSign(3.5, 0.58, 2.52, 1.66, '#7a341c', '#ffd778', '汤粉·卤粉')
-    // 双层瓦檐精准贴合积雪（不悬空、不埋屋脊）
-    addFlatSnow(4.92, 3.68, 3.11, -0.1, 0, 0.075)
-    addFlatSnow(3.94, 2.70, 3.525, -0.1, 0, 0.075)
+    addSign(3.5, 0.56, 2.74, 1.62, '#7a341c', '#ffd778', '汤粉·卤粉')
+    addFlatSnow(2.74, 1.02, 3.94, -0.1, 0, 0.065)
 
   // =========================================================================
   // C. 老街面馆 — Historic Red-Brick Qilou Old-Town Noodle Shop!
@@ -531,32 +511,15 @@ export function buildPlaceBuilding(
   // D. 北坡包子铺 / 早春包子铺 — Morning Bamboo-Steamer Breakfast Stall!
   // =========================================================================
   } else if (s === 'buns') {
-    labelY = 4.6
-    makeBox(4.2, 2.55, 3.0, toonMat(0xf6eedf), 0, 1.28, -0.15, { parent: g, outline: 0.02 })
-    makeBox(4.7, 0.36, 3.5, toonMat(0x526b7c), 0, 2.7, -0.15, { parent: g, outline: 0.018 })
-    makeBox(3.6, 0.32, 2.5, toonMat(0x465d6d), 0, 3.0, -0.15, { parent: g })
-    // Wide open counter window
-    makeBox(2.6, 1.15, 0.1, winMat, -0.35, 1.22, 1.38, { parent: g, cast: false })
-    // SIGNATURE PROP: Tall 4-tier stacked Bamboo Steamers (蒸笼) actively steaming!
-    for (let st = 0; st < 4; st++) {
-      const basket = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.36, 0.36, 0.22, 10),
-        toonMat(st % 2 === 0 ? 0xd8b272 : 0xc79d5c)
-      )
-      basket.position.set(-1.35, 0.82 + st * 0.23, 1.85)
-      g.add(basket)
-    }
-    const lid = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.18, 10), toonMat(0xc49854))
-    lid.position.set(-1.35, 1.78, 1.85)
-    g.add(lid)
-    makeBox(0.95, 0.72, 0.7, toonMat(0xa57a52), -1.35, 0.36, 1.85, { parent: g })
-    addSteamStack(g, animProps, -1.35, 1.98, 1.85, 3)
-    // Second steamer + breakfast soy milk table + rear windows & glowing sign band!
-    makeBox(1.2, 0.58, 0.7, toonMat(0xe5c79e), 1.15, 0.29, 1.98, { parent: g })
-    addRearDetails(4.2, 2.55, -1.65, 0x526b7c, 1)
-    addSign(3.4, 0.56, 2.28, 1.54, '#7d4420', '#ffe082', '包子·豆浆')
-    addFlatSnow(4.52, 3.34, 2.88, -0.15, 0, 0.075)
-    addFlatSnow(3.44, 2.36, 3.16, -0.15, 0, 0.085)
+    labelY = 5.6
+    // Sculta 精雕中式早点包子铺（陶瓦悬挑屋顶 + 发光点单橱窗 + 屋顶三层竹蒸笼与白胖大肉包）
+    modelLib.mount(g, 'scu:buns', { x: 0, y: 0, z: -0.06, inspect: inspectInfo })
+    // 屋顶大蒸笼持续冒出热腾腾早点蒸汽
+    addSteamStack(g, animProps, 0, 4.92, -0.12, 3)
+    // 门口复古豆浆早点木桌
+    makeBox(1.15, 0.58, 0.68, toonMat(0xe5c79e), 1.15, 0.29, 2.05, { parent: g })
+    addSign(3.4, 0.54, 2.66, 1.56, '#7d4420', '#ffe082', '包子·豆浆')
+    addFlatSnow(2.74, 1.12, 3.86, -0.1, 0, 0.065)
 
   // =========================================================================
   // E. 坡前小卖部 — Real Voxel Corner Store + Vending Machines + Newspaper Boxes!
@@ -601,73 +564,37 @@ export function buildPlaceBuilding(
   // H. 浅滩奶茶 — Pastel Cream-Pink Boba House + Giant 3D Milk Tea Cup Sculpture!
   // =========================================================================
   } else if (s === 'milktea') {
-    labelY = 5.4
-    makeBox(4.1, 2.9, 3.0, toonMat(0xfdf0ec), 0, 1.45, -0.15, { parent: g, outline: 0.02 })
-    makeBox(4.4, 0.34, 3.3, toonMat(0xf09eb0), 0, 3.06, -0.15, { parent: g, outline: 0.018 })
-    addStripedAwning(g, 4.1, 0.92, 0, 2.25, 1.65, '#f293aa', '#fff8f5')
-    makeBox(2.6, 1.4, 0.1, winMat, 0, 1.08, 1.38, { parent: g, cast: false })
-    // SIGNATURE PROP: Giant 3D Bubble Tea Cup with Dome Lid & Angled Straw!
-    const bobaCup = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.45, 1.1, 12), toonMat(0xf5cfa0))
-    bobaCup.position.set(0, 3.78, -0.1)
-    const domeLid = new THREE.Mesh(new THREE.SphereGeometry(0.62, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), toonMat(0xffe6ee))
-    domeLid.position.set(0, 4.32, -0.1)
-    const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.85, 8), toonMat(0xe85a82))
-    straw.position.set(0.18, 4.78, -0.1)
-    straw.rotation.z = -0.26
-    g.add(bobaCup, domeLid, straw)
-    modelLib.mount(g, 'vox:cafe-table', { x: -1.35, y: 0, z: 2.05, scale: 0.7, inspect: inspectInfo })
-    modelLib.mount(g, 'vox:sandwich-board', { x: 1.45, y: 0, z: 1.95, scale: 0.72, inspect: inspectInfo })
-    addRearDetails(4.1, 2.9, -1.65, 0xe88ca2, 1)
-    addSign(3.4, 0.56, 2.66, 1.52, '#c74d72', '#fff1b8', '奶茶·果茶')
-    addFlatSnow(4.18, 3.08, 3.23, -0.15, 0, 0.065)
+    labelY = 6.0
+    // Sculta 精雕樱花粉奶油奶茶铺（倒角墙体 + 侧墙圆窗 + 外挑点单吧台 + 屋顶精雕波霸奶茶杯与薄荷吸管）
+    modelLib.mount(g, 'scu:milktea', { x: 0, y: 0, z: 0.12, inspect: inspectInfo })
+    modelLib.mount(g, 'vox:cafe-table', { x: -1.38, y: 0, z: 2.25, scale: 0.7, inspect: inspectInfo })
+    modelLib.mount(g, 'vox:sandwich-board', { x: 1.48, y: 0, z: 2.15, scale: 0.72, inspect: inspectInfo })
+    addSign(3.4, 0.54, 2.94, 1.62, '#c74d72', '#fff1b8', '奶茶·果茶')
+    addFlatSnow(4.26, 3.12, 3.43, -0.18, 0, 0.06)
 
   // =========================================================================
   // I. 浪花汉堡 — Retro Red-Cream Diner + Giant 3D Cheeseburger + Delivery Bike!
   // =========================================================================
   } else if (s === 'burger') {
-    labelY = 5.4
-    makeBox(4.3, 2.85, 3.0, toonMat(0xfaefe0), 0, 1.42, -0.15, { parent: g, outline: 0.022 })
-    makeBox(4.65, 0.36, 3.35, toonMat(0xd64034), 0, 3.0, -0.15, { parent: g, outline: 0.018 })
-    addStripedAwning(g, 4.35, 0.9, 0, 2.25, 1.65, '#d83f32', '#fff7e8')
-    makeBox(3.1, 1.35, 0.1, winMat, 0, 1.05, 1.38, { parent: g, cast: false })
-    // Giant 3D Cheeseburger Sculpture on Roof
-    const b1 = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.7, 0.24, 12), toonMat(0xe8a852))
-    b1.position.set(0, 3.3, -0.1)
-    const lettuce = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.84, 0.12, 10), toonMat(0x5ec962))
-    lettuce.position.set(0, 3.48, -0.1)
-    const patty = new THREE.Mesh(new THREE.CylinderGeometry(0.78, 0.78, 0.22, 12), toonMat(0x6e3620))
-    patty.position.set(0, 3.65, -0.1)
-    const cheese = makeBox(1.3, 0.08, 1.3, toonMat(0xffd242), 0, 3.78, -0.1, { parent: g })
-    cheese.rotation.y = Math.PI / 4
-    const topBun = new THREE.Mesh(new THREE.SphereGeometry(0.75, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), toonMat(0xeaa84c))
-    topBun.position.set(0, 3.82, -0.1)
-    g.add(b1, lettuce, patty, topBun)
-    modelLib.mount(g, 'veh:delivery-bike', { x: 1.85, y: 0, z: 2.0, rotY: -0.6, scale: 0.7, inspect: inspectInfo })
-    addSign(3.7, 0.6, 2.66, 1.54, '#c42e24', '#ffe066', '24H BURGER')
-    addFlatSnow(4.42, 3.14, 3.18, -0.15, 0, 0.065)
+    labelY = 5.8
+    // Sculta 精雕美式复古汉堡屋（红白条纹斜雨篷 + 霓虹亮黄腰带 + 屋顶多层芝麻芝士巨无霸汉堡雕塑）
+    modelLib.mount(g, 'scu:burger', { x: 0, y: 0, z: 0.14, inspect: inspectInfo })
+    modelLib.mount(g, 'veh:delivery-bike', { x: 1.92, y: 0, z: 2.18, rotY: -0.6, scale: 0.7, inspect: inspectInfo })
+    addSign(3.7, 0.58, 2.98, 1.66, '#c42e24', '#ffe066', '24H BURGER')
+    addFlatSnow(4.52, 3.22, 3.51, -0.18, 0, 0.06)
 
   // =========================================================================
   // J. 铜炉记 — Vermilion Chinese Copper Hotpot Pavilion + Giant Brass Cauldron!
   // =========================================================================
   } else if (s === 'hotpot') {
-    labelY = 5.8
-    makeBox(4.5, 3.2, 3.2, toonMat(0x8e2822), 0, 1.6, -0.1, { parent: g, outline: 0.024 })
-    // Golden trim & dark palace tiered roof
-    makeBox(5.1, 0.36, 3.8, toonMat(0x3a3538), 0, 3.35, -0.1, { parent: g, outline: 0.02 })
-    makeBox(4.2, 0.34, 3.0, toonMat(0x4a4246), 0, 3.7, -0.1, { parent: g })
-    makeBox(2.9, 1.45, 0.1, winMat, 0, 1.15, 1.52, { parent: g, cast: false })
-    // SIGNATURE PROP: Giant Brass Copper Hotpot Cauldron on Roof with Steam!
-    const potBase = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.65, 0.62, 12), toonMat(0xdba246))
-    potBase.position.set(0, 4.18, -0.1)
-    const potChimney = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.34, 0.95, 10), toonMat(0xe8b558))
-    potChimney.position.set(0, 4.78, -0.1)
-    g.add(potBase, potChimney)
-    if (isOpen) addSteamStack(g, animProps, 0, 5.38, -0.1, 3)
-    addLantern(g, -2.05, 2.6, 1.72, 0xff4433, isOpen)
-    addLantern(g, 2.05, 2.6, 1.72, 0xff4433, isOpen)
-    addSign(3.5, 0.62, 2.7, 1.66, '#5c1412', '#ffda6b', '铜锅涮肉')
-    addFlatSnow(4.90, 3.60, 3.53, -0.1, 0, 0.075)
-    addFlatSnow(4.00, 2.82, 3.87, -0.1, 0, 0.065)
+    labelY = 6.5
+    // Sculta 精雕古风铜锅火锅楼（朱墙鎏金柱 + 黛青飞檐顶 + 屋顶高烟囱老铜火锅与双耳红汤）
+    modelLib.mount(g, 'scu:hotpot', { x: 0, y: 0, z: -0.06, inspect: inspectInfo })
+    if (isOpen) addSteamStack(g, animProps, 0, 5.74, -0.12, 3)
+    addLantern(g, -2.08, 2.62, 1.72, 0xff4433, isOpen)
+    addLantern(g, 2.08, 2.62, 1.72, 0xff4433, isOpen)
+    addSign(3.5, 0.6, 2.86, 1.66, '#5c1412', '#ffda6b', '铜锅涮肉')
+    addFlatSnow(2.68, 1.42, 3.98, -0.1, 0, 0.065)
 
   // =========================================================================
   // K. 渔火烧烤 — Late-Night Charcoal Skewer Stall + Food Truck + Glowing Grill!
@@ -1307,27 +1234,20 @@ export function buildPlaceBuilding(
     addSign(3.2, 0.52, 2.66, 1.52, '#66242c', '#ffd6e2', '汉服·写真')
     addFlatSnow(2.42, 0.34, 4.46, -0.18, 0, 0.075)
   } else if (s === 'mountain_gate') {
-    labelY = 4.6
-    makeBox(0.32, 3.1, 0.32, toonMat(0xa83e30), -1.65, 1.55, 0, { parent: g })
-    makeBox(0.32, 3.1, 0.32, toonMat(0xa83e30), 1.65, 1.55, 0, { parent: g })
-    makeBox(4.6, 0.42, 0.85, toonMat(0x4d5f70), 0, 3.2, 0, { parent: g, outline: 0.018 })
-    makeBox(3.2, 0.32, 0.65, toonMat(0x5d7184), 0, 3.55, 0, { parent: g })
-    addStylizedTree(g, 2.9, 0, -0.4, 'maple', 1.15)
-    addSign(3.0, 0.54, 2.68, 0.34, '#5e201a', '#f6d57e', '登山步道')
-    addFlatSnow(4.42, 0.74, 3.41, 0, 0, 0.065)
-    addFlatSnow(3.06, 0.56, 3.71, 0, 0, 0.075)
+    labelY = 5.4
+    // Sculta 精雕三间四柱中式登山石木牌坊（青石抱鼓础 + 四朱柱额枋 + 三楼起翘青瓦金脊顶）
+    modelLib.mount(g, 'scu:mountain-gate', { x: 0, y: 0, z: 0, inspect: inspectInfo })
+    addStylizedTree(g, 3.35, 0, -0.35, 'maple', 1.15)
+    addSign(2.4, 0.48, 3.36, 0.22, '#5e201a', '#f6d57e', '登山步道')
+    addFlatSnow(1.92, 0.24, 4.54, 0, 0, 0.065)
   } else if (s === 'corridor') {
-    labelY = 4.2
+    labelY = 4.5
     // 延伸石砌护坡底座向下扎入山坡，确保半山碑廊绝不浮空
-    makeBox(6.8, 1.6, 2.6, toonMat(0x9a9387), 0, -0.78, 0, { parent: g })
-    makeBox(6.6, 0.44, 2.4, toonMat(0xd6c8b6), 0, 0.22, 0, { parent: g })
-    for (const cx of [-2.8, -0.95, 0.95, 2.8]) {
-      makeBox(0.2, 2.15, 0.2, toonMat(0xa24234), cx, 1.48, -0.8, { parent: g })
-      makeBox(0.2, 2.15, 0.2, toonMat(0xa24234), cx, 1.48, 0.8, { parent: g })
-    }
-    makeBox(7.0, 0.36, 2.8, toonMat(0x526476), 0, 2.68, 0, { parent: g, outline: 0.016 })
-    addSign(2.8, 0.5, 2.32, 1.2, '#58221a', '#f5d47e', '半山碑廊')
-    addFlatSnow(6.80, 2.62, 2.86, 0, 0, 0.09)
+    makeBox(6.0, 1.6, 2.6, toonMat(0x9a9387), 0, -0.78, 0, { parent: g })
+    // Sculta 精雕念远廊半山碑廊（青石台基 + 八柱长廊 + 美人靠坐凳 + 居中须弥座功德石碑 + 起翘长廊瓦顶）
+    modelLib.mount(g, 'scu:corridor', { x: 0, y: 0, z: 0, inspect: inspectInfo })
+    addSign(2.8, 0.48, 2.48, 1.02, '#58221a', '#f5d47e', '半山碑廊')
+    addFlatSnow(4.24, 0.28, 3.42, 0, 0, 0.075)
   } else if (s === 'valley') {
     // REAL Scenic Mountain Gorge Valley: Layered Waterfall Cliff + Emerald Stone Pool + Winding Creek + Red Footbridge!
     labelY = 6.2
@@ -1459,20 +1379,13 @@ export function buildPlaceBuilding(
       outline: 0.012,
     })
   } else if (s === 'peak') {
-    labelY = 4.8
+    labelY = 6.6
     // 延伸山顶石砌基础向下扎入山体，绝不悬空
-    makeBox(4.4, 1.6, 4.4, toonMat(0x9a9387), 0, -0.78, 0, { parent: g })
-    makeBox(4.2, 0.48, 4.2, toonMat(0xd8c8b4), 0, 0.24, 0, { parent: g, outline: 0.018 })
-    for (const [px, pz] of [[-1.3, -1.3], [1.3, -1.3], [-1.3, 1.3], [1.3, 1.3]] as const) {
-      makeBox(0.24, 2.0, 0.24, toonMat(0xa84030), px, 1.38, pz, { parent: g })
-    }
-    const pavRoof = new THREE.Mesh(new THREE.ConeGeometry(2.8, 1.25, 8), toonMat(0x526678))
-    pavRoof.position.y = 2.98
-    pavRoof.castShadow = true
-    addOutline(pavRoof, 0.018)
-    g.add(pavRoof)
-    addSign(2.6, 0.48, 2.22, 1.45, '#58201a', '#f7d87e', '观景台')
-    addPitchedSnowCap(2.8, 1.25, 0, 2.98, 0, 1, 1, 8, 0)
+    makeBox(5.2, 1.6, 5.2, toonMat(0x9a9387), 0, -0.78, 0, { parent: g })
+    // Sculta 精雕量汶峰八角双层飞檐观景亭（双层八角石台 + 八朱柱美人靠 + 双层攒尖飞檐 + 金色葫芦宝顶）
+    modelLib.mount(g, 'scu:pavilion-peak', { x: 0, y: 0, z: 0, inspect: inspectInfo })
+    addSign(2.6, 0.48, 2.68, 2.02, '#58201a', '#f7d87e', '观景台')
+    addPitchedSnowCap(1.88, 1.28, 0, 4.62, 0, 1, 1, 8, 0)
   } else if (s === 'temple') {
     labelY = 5.4
     // 延伸石砌山体护基，防止山顶边缘悬空

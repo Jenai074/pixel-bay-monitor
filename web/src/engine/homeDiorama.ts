@@ -1,12 +1,12 @@
 import * as THREE from 'three'
 import type { FurnitureItem, HomeRoomData, InspectInfo, ProfileData, WorldSnapshot } from '../types/world'
+import { modelLib } from './modelLibrary'
 import { PaperActor, SpriteBank } from './paperSprites'
 import {
   addOutline,
   canvasTex,
   makeBox,
   makeGlowSprite,
-  makeShelfTex,
   makeTileTex,
   makeWoodPlankTex,
   toonMat,
@@ -265,12 +265,8 @@ export class HomeDiorama {
       })
     }
 
-    // Cozy woven rugs
-    makeBox(4.8, 0.03, 3.1, toonMat(0xf3d4b2), 0.7, 0.015, 2.85, { parent: this.group, cast: false })
-    makeBox(4.3, 0.034, 2.6, toonMat(0xe59d72), 0.7, 0.017, 2.85, { parent: this.group, cast: false })
-    makeBox(2.6, 0.03, 2.0, toonMat(0xf4dcd0), -5.6, 0.015, -1.9, { parent: this.group, cast: false })
+    // 卫生间防滑垫与入户门垫（客厅条纹地毯与卧室椭圆地毯由 KayKit 家具模型渲染）
     makeBox(1.6, 0.03, 1.0, toonMat(0xbbe0d8), 5.2, 0.015, -4.1, { parent: this.group, cast: false })
-    // Welcome mat inside front entry door
     makeBox(1.3, 0.03, 0.62, toonMat(0xba7c52), -1.4, 0.015, 5.42, { parent: this.group, cast: false })
 
     // 3. Complete Outer Walls (full-height North & West, clean uniform cutaway perimeter on South & East)
@@ -436,19 +432,9 @@ export class HomeDiorama {
       cast: false,
     })
 
-    // Proper floor-standing wooden bookcase in Study (flush against west partition x = -2.9)
-    makeBox(0.55, 1.8, 1.75, toonMat(0x9c6d45), -2.58, 0.9, -2.6, { parent: this.group, outline: 0.015 })
-    const booksMat = new THREE.MeshToonMaterial({
-      map: makeShelfTex(24),
-      gradientMap: toonMat(0xffffff).gradientMap,
-    })
-    makeBox(0.06, 1.58, 1.54, booksMat, -2.28, 0.92, -2.6, { parent: this.group, cast: false })
-
-    // Balcony potted plants
-    for (const [px, pz] of [[8.3, 5.3], [8.3, 4.35]]) {
-      makeBox(0.45, 0.42, 0.45, toonMat(0xc4734b), px, 0.21, pz, { parent: this.group, outline: 0.012 })
-      makeBox(0.62, 0.58, 0.62, toonMat(0x6da665), px, 0.68, pz, { parent: this.group, outline: 0.012 })
-    }
+    // 阳台角落精致盆栽（KayKit 仙人掌/绿植组合，告别生硬大方块）
+    modelLib.mount(this.group, 'kf:cactus-med', { x: 8.22, y: 0, z: 5.25, rotY: -0.4, scale: 1.08 })
+    modelLib.mount(this.group, 'kf:cactus-small', { x: 8.28, y: 0, z: 4.32, rotY: 0.5, scale: 1.05 })
 
     // Snow ledges
     const snowMat = toonMat(0xf4faff)
@@ -566,53 +552,31 @@ export class HomeDiorama {
     }
 
     if (k === 'bed') {
-      makeBox(2.4, 0.36, 2.9, toonMat(0x9b6b43), 0, 0.18, 0, { parent: g, outline: 0.018 })
-      makeBox(2.44, 1.15, 0.18, toonMat(0x825533), 0, 0.58, -1.42, { parent: g, outline: 0.018 })
-      makeBox(2.24, 0.28, 2.74, toonMat(0xfff9f0), 0, 0.48, 0.02, { parent: g })
-      const quiltTex = canvasTex(128, 128, (ctx) => {
-        ctx.fillStyle = '#e8956e'
-        ctx.fillRect(0, 0, 128, 128)
-        ctx.fillStyle = 'rgba(255,244,226,0.28)'
-        for (let i = 0; i < 128; i += 24) {
-          ctx.fillRect(i, 0, 6, 128)
-          ctx.fillRect(0, i, 128, 6)
-        }
-      })
-      makeBox(2.28, 0.31, 1.85, new THREE.MeshToonMaterial({ map: quiltTex, gradientMap: toonMat(0xffffff).gradientMap }), 0, 0.52, 0.45, {
-        parent: g,
-        outline: 0.014,
-      })
-      makeBox(0.9, 0.22, 0.58, toonMat(0xffffff), -0.52, 0.72, -0.96, { parent: g, outline: 0.012 })
-      makeBox(0.9, 0.22, 0.58, toonMat(0xfff1dc), 0.52, 0.72, -0.96, { parent: g, outline: 0.012 })
+      // KayKit CC0 精致双人木床 + 枕头被褥，床头紧贴卧室北墙
+      modelLib.mount(g, 'kf:bed-double', { x: 0, y: 0, z: 0, scale: [0.82, 0.92, 0.94], inspect })
+      // 卧室温馨椭圆编织地毯与北墙挂画点缀
+      modelLib.mount(g, 'kf:rug-oval', { x: 1.65, y: 0.01, z: 1.55, scale: [0.76, 0.4, 0.72] })
+      modelLib.mount(g, 'kf:frame-med', { x: 0, y: 1.62, z: -1.42, scale: 0.85 })
       g.position.set(-7.55, 0, -4.42)
     } else if (k === 'wardrobe') {
-      // Flush against east bedroom partition (x = -3.1), clear of bedroom door!
-      makeBox(0.96, 2.25, 2.1, toonMat(0xa57249), 0, 1.125, 0, { parent: g, outline: 0.018 })
-      makeBox(0.06, 2.04, 0.96, toonMat(0xba875a), -0.49, 1.125, -0.51, { parent: g })
-      makeBox(0.06, 2.04, 0.96, toonMat(0xba875a), -0.49, 1.125, 0.51, { parent: g })
-      makeBox(0.08, 0.26, 0.06, toonMat(0xebd07f), -0.54, 1.12, -0.1, { parent: g, cast: false })
-      makeBox(0.08, 0.26, 0.06, toonMat(0xebd07f), -0.54, 1.12, 0.1, { parent: g, cast: false })
+      // Sculta 精雕冠顶双门原木大衣柜，背贴卧室东隔墙 (x=-3.1) 朝向卧室内部
+      modelLib.mount(g, 'scu:home-wardrobe', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [1.08, 1.0, 1.0], inspect })
       g.position.set(-3.62, 0, -3.5)
       if (profile?.wardrobe?.length) {
         inspect.lines = ['衣柜里的衣服：', ...profile.wardrobe.map((w) => `• ${w.name}${w.wearing ? '（正穿着）' : ''}`)]
       }
     } else if (k === 'lamp') {
+      // 温馨床头柜 + KayKit 精致台灯 + 柔和暖黄点光源
       makeBox(0.95, 0.68, 0.78, toonMat(0x9c6d45), 0, 0.34, 0, { parent: g, outline: 0.015 })
       makeBox(0.78, 0.22, 0.05, toonMat(0xb58459), 0, 0.45, 0.4, { parent: g, cast: false })
       makeBox(0.14, 0.06, 0.06, toonMat(0xebd07f), 0, 0.45, 0.43, { parent: g, cast: false })
-      const base = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.12, 10), toonMat(0xd6a777))
-      base.position.set(-0.18, 0.74, -0.1)
-      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.3, 8), toonMat(0x8e623f))
-      stem.position.set(-0.18, 0.92, -0.1)
-      const shade = new THREE.Mesh(new THREE.ConeGeometry(0.26, 0.32, 12), new THREE.MeshBasicMaterial({ color: 0xffe4a0 }))
-      shade.position.set(-0.18, 1.16, -0.1)
-      addOutline(shade, 0.012)
+      modelLib.mount(g, 'kf:lamp-table', { x: -0.18, y: 0.68, z: -0.08, scale: 0.62, inspect })
       const pt = new THREE.PointLight(0xffc975, 2.4, 8, 1.5)
       pt.position.set(-0.18, 1.28, -0.05)
       const spr = makeGlowSprite(0xffd584, 1.5, -0.18, 1.18, -0.05, 0.42, g)
       this.warmLights.push({ light: pt, base: 2.4 })
       this.glowSprites.push({ sprite: spr, base: 0.42 })
-      g.add(base, stem, shade, pt)
+      g.add(pt)
       g.position.set(-5.65, 0, -5.52)
     } else if (k === 'box') {
       makeBox(0.38, 0.26, 0.34, toonMat(0xe59073), 0.22, 0.81, 0.08, { parent: g, outline: 0.012 })
@@ -621,48 +585,33 @@ export class HomeDiorama {
       g.position.set(-5.65, 0, -5.52)
       inspect.lines.push('床头珍藏的小礼盒')
     } else if (k === 'desk') {
-      makeBox(2.65, 0.12, 1.05, toonMat(0xb88354), 0, 0.86, 0, { parent: g, outline: 0.016 })
-      for (const [lx, lz] of [[-1.18, -0.42], [1.18, -0.42], [-1.18, 0.42], [1.18, 0.42]]) {
-        makeBox(0.12, 0.82, 0.12, toonMat(0x8e5f3a), lx, 0.41, lz, { parent: g })
-      }
-      makeBox(0.56, 0.05, 0.42, toonMat(0xfff9ee), -0.35, 0.945, 0.08, { parent: g, cast: false })
-      makeBox(0.02, 0.06, 0.42, toonMat(0xb89c7c), -0.35, 0.95, 0.08, { parent: g, cast: false })
-      makeBox(0.18, 0.34, 0.18, toonMat(0x6d9379), -0.95, 1.09, -0.22, { parent: g })
-      makeBox(0.72, 0.1, 0.72, toonMat(0xc99667), -0.2, 0.52, 0.92, { parent: g, outline: 0.012 })
-      makeBox(0.72, 0.65, 0.1, toonMat(0xc99667), -0.2, 0.88, 1.24, { parent: g, outline: 0.012 })
-      for (const [cx, cz] of [[-0.28, -0.28], [0.28, -0.28], [-0.28, 0.28], [0.28, 0.28]]) {
-        makeBox(0.08, 0.5, 0.08, toonMat(0x8e5f3a), -0.2 + cx, 0.25, 0.92 + cz, { parent: g })
-      }
+      // KayKit 原木长书桌 + 实木靠背椅 + 精装书叠 + 小盆栽 + 西墙靠墙书架
+      modelLib.mount(g, 'kf:table-long', { x: 0, y: 0, z: 0, scale: [0.88, 0.88, 0.56], inspect })
+      modelLib.mount(g, 'kf:chair-wood', { x: -0.2, y: 0, z: 0.92, rotY: Math.PI, scale: 0.94, inspect })
+      modelLib.mount(g, 'kf:book-set', { x: -0.45, y: 0.88, z: -0.05, rotY: 0.18, scale: 0.68, inspect })
+      modelLib.mount(g, 'kf:cactus-small', { x: -1.02, y: 0.88, z: -0.2, scale: 0.72, inspect })
+      modelLib.mount(g, 'kf:shelf-large', { x: -2.28, y: 0, z: 2.55, rotY: Math.PI / 2, scale: 0.96, inspect })
       g.position.set(-0.35, 0, -5.36)
       inspect.lines.push('每晚写日记、看书的原木书桌')
     } else if (k === 'piggy_bank') {
-      makeBox(0.36, 0.28, 0.26, toonMat(0xf7a8be), 0.75, 1.06, -0.15, { parent: g, outline: 0.012 })
-      makeBox(0.1, 0.12, 0.12, toonMat(0xec86a4), 0.96, 1.04, -0.15, { parent: g })
-      makeBox(0.07, 0.09, 0.07, toonMat(0xf7a8be), 0.82, 1.22, -0.22, { parent: g })
-      makeBox(0.07, 0.09, 0.07, toonMat(0xf7a8be), 0.82, 1.22, -0.08, { parent: g })
+      // Sculta 精雕圆滚滚粉色小猪存钱罐（带投币口、猪鼻、尖耳）
+      modelLib.mount(g, 'scu:home-piggy', { x: 0.76, y: 0.88, z: -0.14, rotY: -0.45, scale: 0.92, inspect })
       g.position.set(-0.35, 0, -5.36)
     } else if (k === 'sofabed') {
-      makeBox(1.3, 0.48, 2.45, toonMat(0x96b694), 0, 0.24, 0, { parent: g, outline: 0.016 })
-      makeBox(0.28, 0.92, 2.45, toonMat(0x7d9e7b), 0.52, 0.52, 0, { parent: g, outline: 0.015 })
-      makeBox(0.45, 0.34, 0.62, toonMat(0xfff2d8), 0.12, 0.62, -0.65, { parent: g, outline: 0.01 })
-      makeBox(0.45, 0.34, 0.62, toonMat(0xf6c9a9), 0.12, 0.62, 0.65, { parent: g, outline: 0.01 })
+      // KayKit 薄荷绿沙发床，背贴书房东墙朝向书房内
+      modelLib.mount(g, 'kf:couch', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [0.84, 0.88, 0.8], tint: 0xb6dec0, inspect })
       g.position.set(2.18, 0, -2.65)
     } else if (k === 'sofa') {
-      // Flush against solid living room backdrop wall (x in [-1.3, +3.35])
-      makeBox(3.5, 0.48, 1.18, toonMat(0xe8b489), 0, 0.24, 0, { parent: g, outline: 0.018 })
-      makeBox(3.5, 0.98, 0.28, toonMat(0xd69b6c), 0, 0.58, -0.46, { parent: g, outline: 0.018 })
-      makeBox(0.28, 0.72, 1.18, toonMat(0xd69b6c), -1.62, 0.42, 0, { parent: g, outline: 0.016 })
-      makeBox(0.28, 0.72, 1.18, toonMat(0xd69b6c), 1.62, 0.42, 0, { parent: g, outline: 0.016 })
-      makeBox(0.56, 0.42, 0.22, toonMat(0xfff3de), -0.95, 0.68, -0.18, { parent: g, outline: 0.01 })
-      makeBox(0.56, 0.42, 0.22, toonMat(0xf2a58c), 0.95, 0.68, -0.18, { parent: g, outline: 0.01 })
-      makeBox(0.52, 0.38, 0.22, toonMat(0xf6d89e), 0, 0.66, -0.18, { parent: g, outline: 0.01 })
+      // KayKit 暖色抱枕三人沙发 + 旁边温馨落地灯（北墙保留居中像素日落挂画）
+      modelLib.mount(g, 'kf:couch-pillows', { x: 0, y: 0, z: 0, scale: [1.14, 0.94, 0.82], tint: 0xffead6, inspect })
+      modelLib.mount(g, 'kf:lamp-standing', { x: -2.18, y: 0, z: -0.1, scale: 0.88, inspect })
+      const standSpr = makeGlowSprite(0xffdc96, 1.35, -2.18, 2.05, -0.1, 0.34, g)
+      this.glowSprites.push({ sprite: standSpr, base: 0.34 })
       g.position.set(0.7, 0, 0.76)
     } else if (k === 'coffee_table') {
-      makeBox(2.55, 0.12, 1.25, toonMat(0xb67e4d), 0, 0.48, 0, { parent: g, outline: 0.016 })
-      makeBox(2.25, 0.06, 0.95, toonMat(0x9a693f), 0, 0.18, 0, { parent: g })
-      for (const [lx, lz] of [[-1.08, -0.48], [1.08, -0.48], [-1.08, 0.48], [1.08, 0.48]]) {
-        makeBox(0.11, 0.46, 0.11, toonMat(0x885a35), lx, 0.23, lz, { parent: g })
-      }
+      // KayKit 低矮木茶几（桌面高 0.52m，精准承托竹棋盘与功夫茶具）+ 客厅条纹编织地毯
+      modelLib.mount(g, 'kf:table-low', { x: 0, y: 0, z: 0, scale: [1.06, 1.04, 0.86], inspect })
+      modelLib.mount(g, 'kf:rug-stripes', { x: 0, y: 0.01, z: -0.05, scale: [1.32, 0.45, 1.32] })
       g.position.set(0.7, 0, 2.75)
     } else if (k === 'chessboard') {
       const boardTex = canvasTex(128, 128, (ctx) => {
@@ -687,57 +636,42 @@ export class HomeDiorama {
           ctx.fill()
         }
       })
-      makeBox(0.92, 0.05, 0.92, new THREE.MeshToonMaterial({ map: boardTex, gradientMap: toonMat(0xffffff).gradientMap }), 0.22, 0.565, 0, {
+      makeBox(0.92, 0.05, 0.92, new THREE.MeshToonMaterial({ map: boardTex, gradientMap: toonMat(0xffffff).gradientMap }), 0.22, 0.555, 0, {
         parent: g,
         outline: 0.01,
       })
       const bowlB = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.12, 10), toonMat(0x373c4a))
-      bowlB.position.set(0.86, 0.6, -0.22)
+      bowlB.position.set(0.86, 0.59, -0.22)
       const bowlW = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.12, 10), toonMat(0xf4f4f6))
-      bowlW.position.set(0.86, 0.6, 0.22)
+      bowlW.position.set(0.86, 0.59, 0.22)
       g.add(bowlB, bowlW)
       g.position.set(0.7, 0, 2.75)
       inspect.lines.push('从福来棋牌室买回来的竹制折叠棋盘与两盒玻璃棋子')
     } else if (k === 'tea_set') {
-      makeBox(0.64, 0.05, 0.46, toonMat(0x7b4f30), -0.82, 0.565, 0, { parent: g, outline: 0.01 })
+      makeBox(0.64, 0.05, 0.46, toonMat(0x7b4f30), -0.82, 0.555, 0, { parent: g, outline: 0.01 })
       const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.18, 10), toonMat(0xe5d7c4))
-      pot.position.set(-0.92, 0.68, -0.02)
+      pot.position.set(-0.92, 0.67, -0.02)
       const cup1 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 8), toonMat(0xfff9f0))
-      cup1.position.set(-0.65, 0.64, -0.09)
+      cup1.position.set(-0.65, 0.63, -0.09)
       const cup2 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 8), toonMat(0xfff9f0))
-      cup2.position.set(-0.65, 0.64, 0.09)
+      cup2.position.set(-0.65, 0.63, 0.09)
       g.add(pot, cup1, cup2)
       g.position.set(0.7, 0, 2.75)
     } else if (k === 'cabinet') {
-      // Sideboard flush against solid kitchen/living partition north segment, shifted clear of bedroom doorway
-      makeBox(0.76, 0.92, 1.55, toonMat(0xa57146), 0, 0.46, 0, { parent: g, outline: 0.016 })
-      makeBox(0.82, 0.08, 1.62, toonMat(0xc49062), 0, 0.94, 0, { parent: g, cast: false })
+      // KayKit 平顶原木储物柜（高度 1.00m，顶部精准摆放收音机与小兔玩偶）
+      modelLib.mount(g, 'kf:cabinet-medium', { x: 0, y: 0, z: 0, rotY: Math.PI / 2, scale: [0.84, 1.0, 0.82], inspect })
       g.position.set(-4.08, 0, 1.28)
     } else if (k === 'radio') {
-      const dialTex = canvasTex(128, 64, (ctx) => {
-        ctx.fillStyle = '#5c3b24'
-        ctx.fillRect(0, 0, 128, 64)
-        ctx.fillStyle = '#ffdfa0'
-        ctx.fillRect(10, 12, 72, 22)
-        ctx.fillStyle = '#d4583b'
-        ctx.fillRect(42, 12, 4, 22)
-        ctx.fillStyle = '#d9b991'
-        ctx.beginPath()
-        ctx.arc(104, 32, 14, 0, Math.PI * 2)
-        ctx.fill()
-      })
-      makeBox(0.32, 0.36, 0.58, toonMat(0x784c30), 0, 1.16, -0.36, { parent: g, outline: 0.012 })
-      makeBox(0.03, 0.28, 0.5, new THREE.MeshBasicMaterial({ map: dialTex }), 0.17, 1.16, -0.36, { parent: g, cast: false })
+      // Sculta 精雕复古胡桃木收音机（带发光调频窗、黄铜旋钮、斜天线）
+      modelLib.mount(g, 'scu:home-radio', { x: 0, y: 1.0, z: -0.38, rotY: Math.PI / 2, scale: 0.96, inspect })
       g.position.set(-4.08, 0, 1.28)
     } else if (k === 'plushie') {
-      makeBox(0.28, 0.34, 0.26, toonMat(0xfff5ec), 0, 1.15, 0.38, { parent: g, outline: 0.01 })
-      makeBox(0.08, 0.24, 0.08, toonMat(0xffd7e0), 0, 1.42, 0.3, { parent: g })
-      makeBox(0.08, 0.24, 0.08, toonMat(0xffd7e0), 0, 1.42, 0.46, { parent: g })
+      // Sculta 精雕软萌垂耳小兔子玩偶
+      modelLib.mount(g, 'scu:home-plushie', { x: 0, y: 1.0, z: 0.36, rotY: Math.PI / 2, scale: 0.96, inspect })
       g.position.set(-4.08, 0, 1.28)
     } else if (k === 'fishtank') {
-      // Positioned cleanly in living room south-east corner clear of balcony slider!
-      makeBox(0.86, 0.92, 1.75, toonMat(0x8e5d39), 0, 0.46, 0, { parent: g, outline: 0.016 })
-      makeBox(0.92, 0.08, 1.82, toonMat(0x6b4428), 0, 0.94, 0, { parent: g })
+      // 保留动态金鱼与上升气泡，底柜升级为 KayKit 原木储物柜托座！
+      modelLib.mount(g, 'kf:cabinet-medium', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [0.92, 0.96, 0.86], tint: 0xe6c8a8, inspect })
       const waterMat = new THREE.MeshBasicMaterial({ color: 0x7ae2f2, transparent: true, opacity: 0.45, depthWrite: false })
       makeBox(0.76, 0.92, 1.62, waterMat, 0, 1.44, 0, { parent: g, cast: false, recv: false })
       makeBox(0.84, 0.09, 1.72, toonMat(0x5a3a23), 0, 1.94, 0, { parent: g, outline: 0.012 })
@@ -773,13 +707,8 @@ export class HomeDiorama {
       g.position.set(3.85, 0, 1.7)
       inspect.lines.push('松间木作双层鱼缸，两条小金鱼在水草间吐泡泡')
     } else if (k === 'stove') {
-      makeBox(1.05, 0.9, 2.35, toonMat(0xf0e3cf), 0, 0.45, 0, { parent: g, outline: 0.015 })
-      makeBox(1.1, 0.08, 2.4, toonMat(0x888078), 0, 0.94, 0, { parent: g })
-      makeBox(0.72, 0.04, 1.05, toonMat(0x363a42), 0.04, 0.99, -0.25, { parent: g, cast: false })
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.26, 12), toonMat(0xdf764e))
-      pot.position.set(0.04, 1.14, -0.45)
-      addOutline(pot, 0.012)
-      g.add(pot)
+      // Sculta 精雕整体厨房灶台橱柜 + 亮红珐琅双耳汤锅 + 小煎锅（完美衔接做饭热气！）
+      modelLib.mount(g, 'scu:home-stove', { x: 0, y: 0, z: 0, rotY: Math.PI / 2, scale: [1.18, 1.0, 1.05], inspect })
       makeBox(0.62, 0.72, 2.0, toonMat(0xe5d3b7), -0.2, 2.45, -0.2, { parent: g, outline: 0.014 })
       for (let i = 0; i < 3; i++) {
         const puff = makeBox(
@@ -787,67 +716,41 @@ export class HomeDiorama {
           0.16,
           0.16,
           new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.6 }),
-          0.04,
-          1.4 + i * 0.22,
-          -0.45,
+          0.02,
+          1.55 + i * 0.22,
+          0.42,
           { parent: g, cast: false }
         )
-        this.steamPuffs.push({ mesh: puff, baseY: 1.38, phase: i * 1.1 })
+        this.steamPuffs.push({ mesh: puff, baseY: 1.52, phase: i * 1.1 })
       }
       g.position.set(-8.42, 0, 1.5)
     } else if (k === 'sink') {
       if (roomName === '厨房') {
-        makeBox(1.05, 0.9, 2.35, toonMat(0xf0e3cf), 0, 0.45, 0, { parent: g, outline: 0.015 })
-        makeBox(1.1, 0.08, 2.4, toonMat(0x888078), 0, 0.94, 0, { parent: g })
-        makeBox(0.62, 0.05, 0.92, toonMat(0xc5dce3), 0.04, 0.985, 0, { parent: g, cast: false })
-        makeBox(0.08, 0.34, 0.08, toonMat(0xbec7cf), -0.34, 1.14, 0, { parent: g })
-        makeBox(0.24, 0.06, 0.06, toonMat(0xbec7cf), -0.22, 1.28, 0, { parent: g })
+        // Sculta 精雕凹槽陶瓷洗碗台 + 天鹅颈镀铬水龙头
+        modelLib.mount(g, 'scu:home-sink', { x: 0, y: 0, z: 0, rotY: Math.PI / 2, scale: [1.45, 1.0, 1.1], inspect })
         g.position.set(-8.42, 0, 3.85)
       } else {
-        makeBox(1.45, 0.88, 0.82, toonMat(0xf4f8f7), 0, 0.44, 0, { parent: g, outline: 0.015 })
-        makeBox(0.95, 0.06, 0.56, toonMat(0xcce6ec), 0, 0.9, 0.04, { parent: g, cast: false })
-        makeBox(1.2, 0.96, 0.08, toonMat(0x9a7554), 0, 1.72, -0.34, { parent: g })
-        makeBox(1.04, 0.82, 0.1, new THREE.MeshBasicMaterial({ color: 0xcbe8f5 }), 0, 1.72, -0.32, { parent: g, cast: false })
+        // 卫生间 Sculta 精雕陶瓷洗手台 + 天鹅颈水龙头 + 壁挂木框浴镜
+        modelLib.mount(g, 'scu:home-sink', { x: 0, y: 0, z: 0, rotY: 0, scale: [1.16, 1.0, 1.0], inspect })
+        makeBox(1.2, 0.96, 0.08, toonMat(0x9a7554), 0, 1.84, -0.36, { parent: g })
+        makeBox(1.04, 0.82, 0.1, new THREE.MeshBasicMaterial({ color: 0xcbe8f5 }), 0, 1.84, -0.34, { parent: g, cast: false })
         g.position.set(4.5, 0, -5.52)
       }
     } else if (k === 'fridge') {
-      // Flush cleanly in kitchen NE solid corner (against z=0 & x=-4.6 solid wall, ZERO gap clipping!)
-      const fridgeTex = canvasTex(128, 256, (ctx) => {
-        ctx.fillStyle = '#f8f5ec'
-        ctx.fillRect(0, 0, 128, 256)
-        ctx.fillStyle = '#dcd4c4'
-        ctx.fillRect(0, 104, 128, 4)
-        ctx.fillStyle = '#f09472'
-        ctx.fillRect(20, 32, 26, 26)
-        ctx.fillStyle = '#ffe082'
-        ctx.fillRect(54, 48, 24, 20)
-        ctx.fillStyle = '#8ec5db'
-        ctx.fillRect(28, 66, 20, 20)
-      })
-      makeBox(1.06, 2.08, 0.94, toonMat(0xf4f1e6), 0, 1.04, 0, { parent: g, outline: 0.016 })
-      makeBox(1.0, 2.02, 0.03, new THREE.MeshToonMaterial({ map: fridgeTex, gradientMap: toonMat(0xffffff).gradientMap }), 0, 1.04, 0.48, {
-        parent: g,
-        cast: false,
-      })
-      makeBox(0.08, 0.42, 0.08, toonMat(0xc7b195), 0.36, 1.48, 0.51, { parent: g })
-      makeBox(0.08, 0.42, 0.08, toonMat(0xc7b195), 0.36, 0.72, 0.51, { parent: g })
+      // Sculta 精雕圆角复古奶油双门冰箱（含弧形拉手与彩色冰箱贴）
+      modelLib.mount(g, 'scu:home-fridge', { x: 0, y: 0, z: 0, rotY: 0, scale: 1.0, inspect })
       g.position.set(-5.32, 0, 0.62)
       const homeItems = (profile?.items || []).filter((it) => it.atHome || it.isDish)
       if (homeItems.length > 0) {
         inspect.lines = ['冰箱与家里食材/菜品：', ...homeItems.slice(0, 10).map((it) => `• ${it.name}`)]
       }
     } else if (k === 'heater') {
-      makeBox(0.95, 0.54, 0.44, toonMat(0xf7fafc), 0, 2.38, 0, { parent: g, outline: 0.012 })
-      makeBox(0.24, 0.12, 0.04, new THREE.MeshBasicMaterial({ color: 0xff8955 }), 0.2, 2.32, 0.23, { parent: g, cast: false })
+      // Sculta 精雕壁挂式圆角热水器（带发光温度屏与三根冷热水管）
+      modelLib.mount(g, 'scu:home-heater', { x: 0, y: 1.56, z: 0, rotY: 0, scale: 1.0, inspect })
       g.position.set(7.65, 0, -5.74)
     } else if (k === 'washer') {
-      makeBox(1.05, 1.15, 0.96, toonMat(0xf4f8fa), 0, 0.575, 0, { parent: g, outline: 0.015 })
-      const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.08, 16), toonMat(0x7ab8cc))
-      drum.rotation.x = Math.PI / 2
-      drum.position.set(0, 0.52, 0.49)
-      const rim = new THREE.Mesh(new THREE.TorusGeometry(0.33, 0.04, 8, 16), toonMat(0xd5dee4))
-      rim.position.set(0, 0.52, 0.51)
-      g.add(drum, rim)
+      // Sculta 精雕圆角滚筒洗衣机（凹嵌玻璃滚筒门 + 旋钮 + LED）
+      modelLib.mount(g, 'scu:home-washer', { x: 0, y: 0, z: 0, rotY: 0, scale: 1.04, inspect })
       g.position.set(7.65, 0, -5.35)
     } else if (k === 'drying_rack') {
       makeBox(0.08, 1.65, 0.08, toonMat(0xc6d0d8), -0.95, 0.825, 0, { parent: g })
@@ -856,6 +759,8 @@ export class HomeDiorama {
       makeBox(0.46, 0.62, 0.12, toonMat(0x9fc2e6), -0.52, 1.24, 0, { parent: g, outline: 0.01 })
       makeBox(0.42, 0.56, 0.12, toonMat(0xf5c4b8), 0.02, 1.27, 0, { parent: g, outline: 0.01 })
       makeBox(0.4, 0.5, 0.12, toonMat(0xf8e1a6), 0.54, 1.3, 0, { parent: g, outline: 0.01 })
+      // 阳台角落点缀一盆 KayKit 治愈绿植
+      modelLib.mount(g, 'kf:cactus-med', { x: 1.45, y: 0, z: 2.35, scale: 0.95 })
       g.position.set(6.8, 0, 0.95)
     } else {
       const zone = ROOM_ZONES[roomName] || ROOM_ZONES['客厅']

@@ -112,33 +112,26 @@ export function buildTownOutskirts(
   makeBox(2.2, 0.12, 128, toonMat(0xd6be94), -98, 0.06, 28, { parent: group, cast: false })
   makeBox(24, 0.12, 2.0, toonMat(0xd6be94), -86, 0.06, -4, { parent: group, cast: false })
 
-  // Spinning Coastal Windmill Tower at (-93, -12)
+  // Spinning Coastal Windmill Tower at (-93, -12) — Sculta 精雕渐缩石基风车塔 + 旋转4叶木帆
   const wm = new THREE.Group()
   wm.position.set(-93, 0.1, -12)
-  const wmTower = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.95, 6.2, 10), toonMat(0xf5ecd8))
-  wmTower.position.y = 3.1
-  wmTower.castShadow = true
-  const wmCap = new THREE.Mesh(new THREE.ConeGeometry(1.45, 1.5, 10), toonMat(0xb84c38))
-  wmCap.position.y = 6.9
-  wmCap.castShadow = true
-  wm.add(wmTower, wmCap)
+  modelLib.mount(wm, 'scu:windmill-tower', { x: 0, y: 0, z: 0, scale: 1.0 })
   if (snowOverlay) {
-    const wmSnow = new THREE.Mesh(new THREE.ConeGeometry(1.36, 1.38, 10), toonMat(0xf4f9ff))
-    wmSnow.position.set(-93, 7.1, -12)
+    const wmSnow = new THREE.Mesh(new THREE.ConeGeometry(1.42, 1.55, 12), toonMat(0xf4f9ff))
+    wmSnow.position.set(-93, 7.35, -12)
     snowOverlay.add(wmSnow)
   }
-  makeBox(0.95, 1.55, 0.16, toonMat(0x6e452a), 0, 0.78, 1.78, { parent: wm })
-  // Rotating 4-vane wooden sail hub!
+  // Rotating 4-vane wooden sail hub aligned cleanly to Sculta hub_collar!
   const bladeHub = new THREE.Group()
-  bladeHub.position.set(0, 5.4, 1.42)
-  const hubCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.26, 0.45, 8), toonMat(0x6e472c))
+  bladeHub.position.set(0, 6.18, 1.62)
+  const hubCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.35, 10), toonMat(0x6e472c))
   hubCyl.rotation.x = Math.PI / 2
   bladeHub.add(hubCyl)
   for (let i = 0; i < 4; i++) {
     const arm = new THREE.Group()
     arm.rotation.z = (i * Math.PI) / 2
-    makeBox(0.16, 3.2, 0.12, toonMat(0x7c5234), 0, 1.65, 0.12, { parent: arm })
-    makeBox(0.88, 2.35, 0.06, toonMat(0xfcf6e8), 0.42, 2.0, 0.16, { parent: arm })
+    makeBox(0.16, 3.35, 0.12, toonMat(0x7c5234), 0, 1.72, 0.12, { parent: arm })
+    makeBox(0.92, 2.45, 0.06, toonMat(0xfcf6e8), 0.44, 2.08, 0.16, { parent: arm })
     bladeHub.add(arm)
   }
   wm.add(bladeHub)
@@ -266,16 +259,10 @@ export function buildTownOutskirts(
   addStylizedTree(group, 85, 0.95, 59, 'pine', 1.0)
   addStylizedTree(group, 87.8, 0.95, 61.2, 'oak', 0.92)
 
-  // Cruising Bay Sightseeing Ferry Boat gliding gently north-south offshore (X = 80)!
+  // Cruising Bay Sightseeing Ferry Boat gliding gently north-south offshore (X = 80) — Sculta 精雕流线尖首海湾游船!
   const ferry = new THREE.Group()
-  ferry.position.set(80, -0.22, 0)
-  makeBox(2.2, 0.72, 5.4, toonMat(0xf7f3ea), 0, 0.36, 0, { parent: ferry, outline: 0.018 })
-  makeBox(2.3, 0.24, 5.5, toonMat(0x2d6d9e), 0, 0.22, 0, { parent: ferry })
-  makeBox(1.75, 1.05, 3.2, toonMat(0xffffff), 0, 1.18, -0.25, { parent: ferry, outline: 0.014 })
-  makeBox(1.82, 0.38, 2.8, new THREE.MeshBasicMaterial({ color: 0xffe8a6 }), 0, 1.24, -0.25, { parent: ferry, cast: false })
-  const funnel = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.3, 0.85, 8), toonMat(0xd9483b))
-  funnel.position.set(0, 2.05, -0.9)
-  ferry.add(funnel)
+  ferry.position.set(80, -0.35, 0)
+  modelLib.mount(ferry, 'scu:ferry-boat', { x: 0, y: 0, z: 0, scale: 1.0 })
   group.add(ferry)
   rig.ferryBoat = ferry
 

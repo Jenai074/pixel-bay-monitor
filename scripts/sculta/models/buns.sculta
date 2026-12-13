@@ -1,0 +1,47 @@
+# 北坡包子铺 / 早春包子铺（Traditional Bamboo Steamer Bun Shop）
+# 坐标系：Z-up，-Y 为正面（导出 glTF 为 +Z），宽 4.3m 深 3.1m，屋顶带精雕多层竹蒸笼与白胖大包子
+
+plinth = box(4.38, 3.16, 0.22, at=(0, 0.15, 0), z0=0)
+  | mat("bun_stone", color=(0.76, 0.71, 0.64), roughness=0.88)
+
+_win_cut = box(2.15, 0.55, 1.32, at=(-0.48, -1.32, 0), z0=0.74)
+_door_cut = box(0.92, 0.55, 1.84, at=(1.26, -1.32, 0), z0=0.22)
+
+walls = box(4.28, 3.04, 2.74, at=(0, 0.15, 0), z0=0.22)
+  | cut(_win_cut)
+  | cut(_door_cut)
+  | mat("bun_cream", color=(0.97, 0.92, 0.82), roughness=0.84)
+
+# 暖木框与中式双坡陶瓦屋顶（前檐舒展悬挑）
+roof = loft([
+  (2.92, [(-2.48, -1.78), (2.48, -1.78), (2.48, 1.98), (-2.48, 1.98)]),
+  (3.38, [(-1.95, -1.24), (1.95, -1.24), (1.95, 1.50), (-1.95, 1.50)]),
+  (3.84, [(-1.42, -0.45), (1.42, -0.45), (1.42, 0.72), (-1.42, 0.72)])
+], segs=16)
+  | mat("bun_roof_terracotta", color=(0.68, 0.36, 0.22), roughness=0.76)
+
+# 发光热气橱窗 + 木台 + 实木格子门
+counter = box(2.38, 0.42, 0.10, at=(-0.48, -1.52, 0), z0=0.70)
+  | mat("bun_counter", color=(0.62, 0.43, 0.26), roughness=0.75)
+
+win_glow = box(2.08, 0.08, 1.26, at=(-0.48, -1.16, 0), z0=0.77)
+  | mat("bun_glow", color=(1.0, 0.92, 0.68), emissive=(1.0, 0.82, 0.42), emissive_strength=1.1)
+
+door_wood = box(0.86, 0.10, 1.80, at=(1.26, -1.22, 0), z0=0.22)
+  | mat("bun_door", color=(0.50, 0.32, 0.19), roughness=0.72)
+
+# 屋顶标志雕塑：三层竹编大蒸笼 + 3 个圆鼓鼓白胖肉包！
+steamer_tiers = cyl(0.68, 0.24, segs=16, at=(0, 0.12, 0), z0=3.82)
+  | add(cyl(0.68, 0.24, segs=16, at=(0, 0.12, 0), z0=4.08))
+  | add(cyl(0.68, 0.22, segs=16, at=(0, 0.12, 0), z0=4.34))
+  | mat("bamboo_steamer", color=(0.84, 0.69, 0.44), roughness=0.80)
+
+steamer_rims = torus(0.69, 0.03, segs=18, at=(0, 0.12, 4.06))
+  | add(torus(0.69, 0.03, segs=18, at=(0, 0.12, 4.32)))
+  | add(torus(0.69, 0.03, segs=18, at=(0, 0.12, 4.55)))
+  | mat("bamboo_rim", color=(0.62, 0.46, 0.26), roughness=0.80)
+
+buns_top = sphere(0.24, segs=10, at=(-0.22, 0.04, 4.64))
+  | add(sphere(0.24, segs=10, at=(0.24, 0.06, 4.64)))
+  | add(sphere(0.25, segs=10, at=(0.0, 0.30, 4.65)))
+  | mat("baozi_white", color=(0.99, 0.97, 0.91), roughness=0.72)

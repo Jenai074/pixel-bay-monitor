@@ -1,0 +1,22 @@
+# 家装 · 圆滚滚粉色小猪存钱罐（Home Piggy Bank）
+body = sphere(0.22, segs=14, at=(0, 0, 0.24))
+  | scale(1.22, 0.92, 0.92)
+  | cut(box(0.10, 0.025, 0.08, at=(0, 0, 0.44)))
+  | mat("piggy_pink", color=(0.97, 0.66, 0.75), roughness=0.45)
+
+snout = cyl(0.075, 0.09, segs=12, axis=x, at=(0.24, 0, 0.23))
+  | mat("piggy_snout", color=(0.94, 0.54, 0.66), roughness=0.45)
+
+ears = cone(0.065, 0.015, 0.10, segs=8, at=(0.10, -0.10, 0), z0=0.36)
+  | add(cone(0.065, 0.015, 0.10, segs=8, at=(0.10, 0.10, 0), z0=0.36))
+  | mat("piggy_ears", color=(0.94, 0.56, 0.67), roughness=0.5)
+
+legs = cyl(0.042, 0.10, segs=8, at=(-0.12, -0.09, 0), z0=0)
+  | add(cyl(0.042, 0.10, segs=8, at=(0.12, -0.09, 0), z0=0))
+  | add(cyl(0.042, 0.10, segs=8, at=(-0.12, 0.09, 0), z0=0))
+  | add(cyl(0.042, 0.10, segs=8, at=(0.12, 0.09, 0), z0=0))
+  | mat("piggy_legs", color=(0.94, 0.58, 0.69), roughness=0.5)
+
+eyes = sphere(0.024, segs=8, at=(0.20, -0.08, 0.30))
+  | add(sphere(0.024, segs=8, at=(0.20, 0.08, 0.30)))
+  | mat("piggy_eyes", color=(0.18, 0.14, 0.16), roughness=0.2)

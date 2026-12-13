@@ -1,0 +1,56 @@
+# 量汶峰山顶八角飞檐观景亭（Mountain Peak Octagonal Pavilion）
+# 坐标系：Z-up，八角青石台基 + 8 根朱红柱 + 雕栏美人靠 + 双层八角起翘飞檐亭顶 + 金色葫芦宝顶
+
+# 1. 双层八角花岗岩石台
+base_1 = cyl(2.65, 0.36, segs=8, z0=0)
+  | bevel("top_rim", 0.05, segs=1)
+  | mat("pav_stone_1", color=(0.78, 0.74, 0.68), roughness=0.88)
+
+base_2 = cyl(2.25, 0.24, segs=8, z0=0.34)
+  | mat("pav_stone_2", color=(0.84, 0.80, 0.74), roughness=0.86)
+
+# 2. 8 根朱红亭柱（环列）+ 环形美人靠坐凳 + 顶部额枋
+pillars = cyl(0.11, 2.38, segs=10, z0=0.56)
+  | pattern_radial(8, r=1.88, axis=z)
+  | mat("pav_red_cols", color=(0.72, 0.20, 0.17), roughness=0.65)
+
+railing_ring = torus(1.88, 0.075, segs=16, at=(0, 0, 1.24))
+  | mat("pav_rail", color=(0.64, 0.22, 0.18), roughness=0.70)
+
+eave_beam = torus(1.88, 0.11, segs=16, at=(0, 0, 2.86))
+  | mat("pav_beam", color=(0.54, 0.20, 0.16), roughness=0.70)
+
+# 3. 双层八角攒尖起翘黛青瓦亭顶（revolve 8边形旋转曲面 = 完美八角攒尖飞檐！）
+roof_lower = revolve([
+  (0.0, 2.88),
+  (2.72, 2.88),
+  (2.42, 3.16),
+  (1.75, 3.68),
+  (0.0, 3.68)
+], segs=8)
+  | mat("pav_roof_1", color=(0.24, 0.33, 0.42), roughness=0.70)
+
+roof_neck = cyl(1.38, 0.36, segs=8, z0=3.62)
+  | mat("pav_neck_red", color=(0.66, 0.20, 0.17), roughness=0.68)
+
+roof_upper = revolve([
+  (0.0, 3.92),
+  (1.96, 3.92),
+  (1.56, 4.24),
+  (0.86, 4.78),
+  (0.24, 5.22),
+  (0.0, 5.26)
+], segs=8)
+  | mat("pav_roof_2", color=(0.28, 0.38, 0.48), roughness=0.68)
+
+# 4. 金色葫芦宝顶
+finial = revolve([
+  (0.0, 5.22),
+  (0.24, 5.28),
+  (0.14, 5.42),
+  (0.20, 5.58),
+  (0.08, 5.74),
+  (0.02, 5.96),
+  (0.0, 5.98)
+], segs=12)
+  | mat("pav_gold_finial", color=(0.94, 0.78, 0.32), metallic=0.7, roughness=0.35)

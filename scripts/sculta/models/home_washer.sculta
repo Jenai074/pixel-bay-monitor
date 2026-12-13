@@ -1,0 +1,26 @@
+# 家装 · 圆角滚筒洗衣机（Home Washer）
+# 正面 -Y（导出 glTF 为 +Z），宽 0.96m 深 0.88m 高 1.12m
+
+_drum_hole = cyl(0.28, 0.35, segs=16, axis=y, at=(0, -0.38, 0.50))
+
+body = box(0.94, 0.86, 1.08, at=(0, 0, 0), z0=0.04)
+  | bevel("all", 0.05, segs=1)
+  | cut(_drum_hole)
+  | mat("washer_white", color=(0.95, 0.97, 0.99), roughness=0.35)
+
+# 滚筒镀铬外圈 + 深海蓝透明视窗门
+door_ring = torus(0.29, 0.045, segs=18, rot=(90, 0, 0), at=(0, -0.44, 0.50))
+  | mat("washer_ring", color=(0.76, 0.81, 0.86), metallic=0.65, roughness=0.3)
+
+drum_glass = cyl(0.26, 0.06, segs=16, axis=y, at=(0, -0.34, 0.50))
+  | mat("washer_glass", color=(0.46, 0.68, 0.82), roughness=0.18)
+
+# 顶部操控面板 + 旋钮 + 洗涤剂抽屉
+panel = box(0.86, 0.04, 0.18, at=(0, -0.43, 0), z0=0.88)
+  | mat("washer_panel", color=(0.86, 0.90, 0.94), roughness=0.45)
+
+dial = cyl(0.055, 0.06, segs=12, axis=y, at=(0.0, -0.46, 0.97))
+  | mat("washer_dial", color=(0.30, 0.36, 0.44), roughness=0.4)
+
+led_dot = box(0.16, 0.03, 0.07, at=(0.24, -0.45, 0), z0=0.94)
+  | mat("washer_led", color=(0.48, 0.90, 0.78), emissive=(0.30, 0.75, 0.62), emissive_strength=0.9)

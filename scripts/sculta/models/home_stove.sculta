@@ -1,0 +1,55 @@
+# 家装 · 厨房灶台橱柜 + 亮红珐琅汤锅（Home Stove）
+# 正面 -Y（导出 glTF 为 +Z），宽 1.75m 深 0.92m 高 1.32m
+
+cabinet = box(1.74, 0.88, 0.88, at=(0, 0, 0), z0=0)
+  | bevel("vertical", 0.03, segs=1)
+  | cut(box(0.68, 0.12, 0.56, at=(-0.40, -0.44, 0), z0=0.14))
+  | cut(box(0.68, 0.12, 0.56, at=(0.40, -0.44, 0), z0=0.14))
+  | mat("stove_cab", color=(0.93, 0.89, 0.82), roughness=0.72)
+
+doors = box(0.62, 0.08, 0.50, at=(-0.40, -0.42, 0), z0=0.17)
+  | add(box(0.62, 0.08, 0.50, at=(0.40, -0.42, 0), z0=0.17))
+  | mat("stove_door", color=(0.86, 0.80, 0.72), roughness=0.72)
+
+knobs = cyl(0.045, 0.06, segs=10, axis=y, at=(-0.55, -0.46, 0.80))
+  | add(cyl(0.045, 0.06, segs=10, axis=y, at=(-0.35, -0.46, 0.80)))
+  | add(cyl(0.045, 0.06, segs=10, axis=y, at=(0.35, -0.46, 0.80)))
+  | add(cyl(0.045, 0.06, segs=10, axis=y, at=(0.55, -0.46, 0.80)))
+  | mat("stove_knobs", color=(0.35, 0.37, 0.40), metallic=0.6, roughness=0.4)
+
+counter = box(1.80, 0.94, 0.08, at=(0, -0.01, 0), z0=0.88)
+  | bevel("top_rim", 0.02, segs=1)
+  | mat("stove_counter", color=(0.82, 0.78, 0.73), roughness=0.55)
+
+# 黑色玻璃双灶炉盘 + 铸铁锅架
+cooktop = box(1.36, 0.68, 0.04, at=(0, -0.02, 0), z0=0.96)
+  | bevel("top_rim", 0.015, segs=1)
+  | mat("stove_glass", color=(0.18, 0.20, 0.23), roughness=0.25)
+
+burners = torus(0.20, 0.025, segs=14, at=(-0.36, -0.02, 1.01))
+  | add(torus(0.20, 0.025, segs=14, at=(0.36, -0.02, 1.01)))
+  | mat("stove_burner", color=(0.28, 0.30, 0.34), metallic=0.5, roughness=0.5)
+
+# 左侧精致亮红珐琅双耳汤锅 + 圆顶锅盖 + 金色盖钮
+pot = revolve([
+  (0.0, 1.02),
+  (0.24, 1.02),
+  (0.27, 1.16),
+  (0.26, 1.32),
+  (0.28, 1.35),
+  (0.23, 1.38),
+  (0.10, 1.42),
+  (0.0, 1.43)
+], segs=16)
+  | move(-0.36, -0.02, 0)
+  | mat("pot_enamel_red", color=(0.88, 0.34, 0.26), roughness=0.35)
+
+pot_knob = sphere(0.045, segs=10, at=(-0.36, -0.02, 1.46))
+  | add(box(0.08, 0.05, 0.04, at=(-0.64, -0.02, 0), z0=1.24))
+  | add(box(0.08, 0.05, 0.04, at=(-0.08, -0.02, 0), z0=1.24))
+  | mat("pot_brass", color=(0.88, 0.72, 0.36), metallic=0.75, roughness=0.32)
+
+# 右侧小煎锅
+skillet = cyl(0.20, 0.06, segs=14, at=(0.36, -0.02, 0), z0=1.02)
+  | add(box(0.06, 0.28, 0.04, at=(0.36, -0.32, 0), z0=1.04))
+  | mat("skillet_iron", color=(0.24, 0.26, 0.30), roughness=0.55)
