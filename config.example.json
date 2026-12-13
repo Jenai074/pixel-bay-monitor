@@ -1,0 +1,15 @@
+{
+  "port": 18765,
+  "host": "127.0.0.1",
+  "apiBase": "https://api.yuyuworld.app",
+  "fishName": "",
+  "wakeConfigPath": "",
+  "sessionId": "",
+  "planPath": "",
+  "memoryPath": "",
+  "diaryDir": "",
+  "wakeLogPath": "",
+  "sessionFile": "",
+  "statePollSec": 12,
+  "profilePollSec": 240
+}

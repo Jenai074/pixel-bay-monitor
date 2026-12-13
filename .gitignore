@@ -1,0 +1,18 @@
+# 依赖与构建产物
+node_modules/
+web/dist/
+
+# 本机隐私配置（请复制 config.example.json 为 config.local.json 后填写）
+config.local.json
+
+# 运行时数据与日志
+data/*
+!data/.gitkeep
+*.log
+
+# 原始未处理素材包与原图（不随仓库分发）
+assets/
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db

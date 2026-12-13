@@ -1,0 +1,21 @@
+{
+  "name": "海湾城 · 微缩像素景观监控",
+  "short_name": "海湾城监控",
+  "description": "鱼的世界（yuyuworld.app）实时纯只读像素微缩 3D 监控",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1b2746",
+  "theme_color": "#23365a",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/sprites/maoxipi-front.png",
+      "sizes": "256x256",
+      "type": "image/png"
+    }
+  ]
+}
