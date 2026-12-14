@@ -57,13 +57,59 @@ export const App: React.FC = () => {
   const [projectedLandmarks, setProjectedLandmarks] = useState<ProjectedLandmark[]>([])
   const [inspectInfo, setInspectInfo] = useState<InspectInfo | null>(null)
 
+  const handleSelectActor = useCallback((actorId: string, label: string, subtitleHint?: string) => {
+    const snap = snapshotRef.current
+    const selfId = snap?.selfFish || snap?.state?.fish || snap?.profile?.name || ''
+    const isSelf = Boolean(selfId && actorId === selfId)
+    const related = (snap?.bubbles || [])
+      .filter((b) => b.speaker === actorId || (isSelf && b.isSelf))
+      .slice(-5)
+      .reverse()
+
+    const lines: string[] = []
+    if (isSelf && snap?.state) {
+      const whereText = snap.isHome
+        ? `在家 · ${snap.homeRoom || '客厅'}`
+        : snap.state.where?.place?.name || snap.state.where?.area?.name || snap.state.where?.text || '海湾城'
+      const doingText = snap.state.figure?.asleep
+        ? '正在睡觉'
+        : snap.state.doing?.label || snap.state.doing?.name || snap.state.status || ''
+      lines.push(doingText ? `当前：${whereText}（${doingText}）` : `当前：${whereText}`)
+      if (snap.state.outfit?.name) {
+        lines.push(`穿搭：${snap.state.outfit.name}`)
+      }
+    }
+
+    if (related.length > 0) {
+      lines.push(...related.map((b) => `「${b.text}」`))
+    } else if (lines.length === 0) {
+      lines.push('最近暂时没有新的发言记录～')
+    } else {
+      lines.push('最近发言：暂时没有新的发言记录～')
+    }
+
+    setInspectInfo({
+      kind: 'actor',
+      actorId,
+      title: label,
+      subtitle: subtitleHint || `${actorId || label} · 最近动态`,
+      lines,
+    })
+  }, [])
+
   useEffect(() => {
     if (!stageRef.current) return
     const engine = new DioramaEngine(stageRef.current, {
       onProjectActors: (list) => setProjectedActors(list),
       onProjectLandmarks: (list) => setProjectedLandmarks(list),
       onActiveViewChange: (v) => setActiveView(v),
-      onInspect: (info) => setInspectInfo(info),
+      onInspect: (info) => {
+        if (info?.kind === 'actor') {
+          handleSelectActor(info.actorId || info.title, info.title, info.subtitle)
+          return
+        }
+        setInspectInfo(info)
+      },
       onThemeGradient: (g) => setBgGradient(g),
     })
     engineRef.current = engine
@@ -226,24 +272,6 @@ export const App: React.FC = () => {
     setViewMode('town')
     engineRef.current?.startTravelDemo(mode, destId, () => {
       setTravelDemo('off')
-    })
-  }, [])
-
-  const handleSelectActor = useCallback((actorId: string, label: string) => {
-    const snap = snapshotRef.current
-    const selfId = snap?.selfFish || snap?.state?.fish || snap?.profile?.name || ''
-    const isSelf = Boolean(selfId && actorId === selfId)
-    const related = (snap?.bubbles || [])
-      .filter((b) => b.speaker === actorId || (isSelf && b.isSelf))
-      .slice(-5)
-      .reverse()
-    const lines =
-      related.length > 0 ? related.map((b) => `「${b.text}」`) : ['最近暂时没有新的发言记录～']
-    setInspectInfo({
-      kind: 'actor',
-      title: label,
-      subtitle: `${actorId || label} · 最近发言`,
-      lines,
     })
   }, [])
 

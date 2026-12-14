@@ -8,6 +8,7 @@ interface Props {
 
 export const InspectCard: React.FC<Props> = ({ info, onClose }) => {
   if (!info) return null
+  const lines = Array.isArray(info.lines) ? info.lines : []
   return (
     <div className="inspect-card">
       <div className="inspect-head">
@@ -20,7 +21,7 @@ export const InspectCard: React.FC<Props> = ({ info, onClose }) => {
         </button>
       </div>
       <div className="inspect-body">
-        {info.lines.map((line, i) => (
+        {lines.map((line, i) => (
           <div key={i} className="inspect-line">
             {line}
           </div>

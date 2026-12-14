@@ -222,4 +222,5 @@ export interface InspectInfo {
   subtitle?: string
   lines: string[]
   kind: 'furniture' | 'place' | 'actor'
+  actorId?: string
 }

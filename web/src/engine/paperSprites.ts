@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import type { InspectInfo } from '../types/world'
 
 export type SpriteVariant = 'maoxipi' | 'other'
 export type ViewPose = 'front' | 'side' | 'back'
@@ -157,15 +158,17 @@ export class PaperActor {
 
     this.mesh = new THREE.Mesh(planeGeo, this.material)
     this.mesh.position.y = this.baseHeight * 0.5 + 0.02
+    const inspectInfo: InspectInfo | null = opts.isAmbient
+      ? null
+      : {
+          kind: 'actor',
+          actorId: this.id,
+          title: this.label,
+          subtitle: this.isSelf ? `主角 · ${this.label}` : this.role === 'guest' ? '来做客的朋友' : '附近的鱼友',
+          lines: ['点击查看最近发言与状态'],
+        }
     this.mesh.userData = {
-      inspect: opts.isAmbient
-        ? null
-        : {
-            kind: 'actor',
-            id: this.id,
-            title: this.label,
-            subtitle: this.isSelf ? `主角 · ${this.label}` : this.role === 'guest' ? '来做客的朋友' : '附近的鱼友',
-          },
+      inspect: inspectInfo,
     }
     this.group.add(this.mesh)
 
@@ -175,14 +178,18 @@ export class PaperActor {
   setIdentity(id: string, label: string): void {
     this.id = id
     this.label = label
-    if (!this.isAmbient && this.mesh.userData?.inspect) {
-      this.mesh.userData.inspect.id = id
-      this.mesh.userData.inspect.title = label
-      this.mesh.userData.inspect.subtitle = this.isSelf
+    const inspect = this.mesh.userData?.inspect as InspectInfo | null | undefined
+    if (!this.isAmbient && inspect) {
+      inspect.actorId = id
+      inspect.title = label
+      inspect.subtitle = this.isSelf
         ? `主角 · ${label}`
         : this.role === 'guest'
           ? '来做客的朋友'
           : '附近的鱼友'
+      if (!Array.isArray(inspect.lines)) {
+        inspect.lines = ['点击查看最近发言与状态']
+      }
     }
   }
 
