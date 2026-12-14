@@ -21,55 +21,55 @@ interface RoomZone {
   walkBounds: { minX: number; maxX: number; minZ: number; maxZ: number }
 }
 
-// Clean, enclosed, realistic 2-bedroom apartment layout (18 x 12)
+// 宽敞通透的两室一厅微缩公寓布局（20 × 13），每扇门洞前后均留足净空走道
 const ROOM_ZONES: Record<string, RoomZone> = {
   卧室: {
     name: '卧室',
-    minX: -9.0,
-    maxX: -3.0,
-    minZ: -6.0,
+    minX: -10.0,
+    maxX: -3.5,
+    minZ: -6.5,
     maxZ: 0.0,
-    walkBounds: { minX: -6.2, maxX: -4.2, minZ: -2.4, maxZ: -1.0 },
+    walkBounds: { minX: -7.0, maxX: -4.8, minZ: -3.2, maxZ: -1.4 },
   },
   书房: {
     name: '书房',
-    minX: -3.0,
-    maxX: 3.0,
-    minZ: -6.0,
+    minX: -3.5,
+    maxX: 3.5,
+    minZ: -6.5,
     maxZ: 0.0,
-    walkBounds: { minX: -2.0, maxX: 0.8, minZ: -3.1, maxZ: -1.1 },
+    walkBounds: { minX: -2.0, maxX: 1.4, minZ: -3.6, maxZ: -1.5 },
   },
   卫生间: {
     name: '卫生间',
-    minX: 3.0,
-    maxX: 9.0,
-    minZ: -6.0,
+    minX: 3.5,
+    maxX: 10.0,
+    minZ: -6.5,
     maxZ: 0.0,
-    walkBounds: { minX: 4.1, maxX: 6.4, minZ: -3.9, maxZ: -1.6 },
+    walkBounds: { minX: 4.5, maxX: 7.2, minZ: -4.3, maxZ: -1.7 },
   },
   厨房: {
     name: '厨房',
-    minX: -9.0,
-    maxX: -4.6,
+    minX: -10.0,
+    maxX: -5.0,
     minZ: 0.0,
-    maxZ: 6.0,
-    walkBounds: { minX: -7.2, maxX: -5.4, minZ: 2.3, maxZ: 4.8 },
+    maxZ: 6.5,
+    walkBounds: { minX: -7.8, maxX: -5.9, minZ: 2.3, maxZ: 5.0 },
   },
   客厅: {
     name: '客厅',
-    minX: -4.6,
-    maxX: 4.6,
+    minX: -5.0,
+    maxX: 5.0,
     minZ: 0.0,
-    maxZ: 6.0,
-    walkBounds: { minX: -2.0, maxX: 2.6, minZ: 4.1, maxZ: 5.1 },
+    maxZ: 6.5,
+    walkBounds: { minX: -2.2, maxX: 2.6, minZ: 4.5, maxZ: 5.5 },
   },
   阳台: {
     name: '阳台',
-    minX: 4.6,
-    maxX: 9.0,
+    minX: 5.0,
+    maxX: 10.0,
     minZ: 0.0,
-    maxZ: 6.0,
-    walkBounds: { minX: 5.5, maxX: 7.9, minZ: 2.2, maxZ: 4.8 },
+    maxZ: 6.5,
+    walkBounds: { minX: 6.0, maxX: 8.6, minZ: 2.4, maxZ: 5.0 },
   },
 }
 
@@ -215,13 +215,13 @@ export class HomeDiorama {
   }
 
   private buildArchitecture(): void {
-    // 1. Double-layered miniature diorama walnut pedestal
-    makeBox(19.2, 0.72, 13.2, toonMat(0x5d3e2a), 0, -0.42, 0, {
+    // 1. 双层胡桃木微缩景观底座（适配 20 × 13 宽敞两室一厅）
+    makeBox(21.2, 0.72, 14.2, toonMat(0x5d3e2a), 0, -0.42, 0, {
       parent: this.group,
       cast: false,
       outline: 0.03,
     })
-    makeBox(20.0, 0.34, 14.0, toonMat(0x3a2519), 0, -0.95, 0, {
+    makeBox(22.0, 0.34, 15.0, toonMat(0x3a2519), 0, -0.95, 0, {
       parent: this.group,
       cast: false,
       outline: 0.03,
@@ -265,101 +265,98 @@ export class HomeDiorama {
       })
     }
 
-    // 卫生间防滑垫与入户门垫（客厅条纹地毯与卧室椭圆地毯由 KayKit 家具模型渲染）
-    makeBox(1.6, 0.03, 1.0, toonMat(0xbbe0d8), 5.2, 0.015, -4.1, { parent: this.group, cast: false })
-    makeBox(1.3, 0.03, 0.62, toonMat(0xba7c52), -1.4, 0.015, 5.42, { parent: this.group, cast: false })
+    // 卫生间洗手台防滑垫与入户门垫（客厅条纹地毯与卧室椭圆地毯由 KayKit 家具模型渲染）
+    makeBox(1.6, 0.03, 1.0, toonMat(0xbbe0d8), 5.3, 0.015, -4.45, { parent: this.group, cast: false })
+    makeBox(1.3, 0.03, 0.62, toonMat(0xba7c52), -2.0, 0.015, 5.9, { parent: this.group, cast: false })
 
-    // 3. Complete Outer Walls (full-height North & West, clean uniform cutaway perimeter on South & East)
+    // 3. 完整封闭外墙（北墙/西墙全高，南墙/东墙半高切面便于俯视观察）
     const wallMat = toonMat(0xf7ecd8)
     const wallTrim = toonMat(0x8e603b)
     const baseboardMat = toonMat(0xb6875c)
 
-    // West outer wall (x = -9.12, full height 3.4, with a kitchen window at z in [2.1, 3.9])
+    // 西外墙 (x = -10.12, 全高 3.4, 厨房窗在 z ∈ [2.6, 4.4])
     const westSegs: Array<[number, number, number, number]> = [
-      [-6.24, 2.1, 0, 3.4],
-      [2.1, 3.9, 0, 1.2],
-      [2.1, 3.9, 2.5, 3.4],
-      [3.9, 6.24, 0, 3.4],
+      [-6.74, 2.6, 0, 3.4],
+      [2.6, 4.4, 0, 1.2],
+      [2.6, 4.4, 2.5, 3.4],
+      [4.4, 6.74, 0, 3.4],
     ]
     for (const [z0, z1, y0, y1] of westSegs) {
-      makeBox(0.24, y1 - y0, z1 - z0, wallMat, -9.12, (y0 + y1) / 2, (z0 + z1) / 2, {
+      makeBox(0.24, y1 - y0, z1 - z0, wallMat, -10.12, (y0 + y1) / 2, (z0 + z1) / 2, {
         parent: this.group,
         outline: 0.018,
       })
     }
-    makeBox(0.3, 0.1, 12.48, wallTrim, -9.12, 3.45, 0, { parent: this.group, cast: false })
-    makeBox(0.05, 0.16, 12.0, baseboardMat, -8.98, 0.08, 0, { parent: this.group, cast: false })
-    // Kitchen window frame & pane
+    makeBox(0.3, 0.1, 13.48, wallTrim, -10.12, 3.45, 0, { parent: this.group, cast: false })
+    makeBox(0.05, 0.16, 13.0, baseboardMat, -9.98, 0.08, 0, { parent: this.group, cast: false })
     const kPane = new THREE.MeshBasicMaterial({ color: 0x3b5888, transparent: true, opacity: 0.55 })
     this.windowGlassMats.push(kPane)
-    makeBox(0.04, 1.24, 1.72, kPane, -9.14, 1.85, 3.0, { parent: this.group, cast: false, recv: false })
-    makeBox(0.3, 0.08, 1.88, wallTrim, -9.12, 1.2, 3.0, { parent: this.group })
-    makeBox(0.3, 0.08, 1.88, wallTrim, -9.12, 2.5, 3.0, { parent: this.group })
+    makeBox(0.04, 1.24, 1.72, kPane, -10.14, 1.85, 3.5, { parent: this.group, cast: false, recv: false })
+    makeBox(0.3, 0.08, 1.88, wallTrim, -10.12, 1.2, 3.5, { parent: this.group })
+    makeBox(0.3, 0.08, 1.88, wallTrim, -10.12, 2.5, 3.5, { parent: this.group })
 
-    // North outer wall (z = -6.12, full height 3.4, with 3 clean window cutouts: bedroom, study, bath)
+    // 北外墙 (z = -6.62, 全高 3.4, 三扇采光窗：卧室 -6.3 / 书房 0.0 / 卫生间 6.6)
     const northSegs: Array<[number, number, number, number]> = [
-      [-9.0, -6.9, 0, 3.4],
-      [-6.9, -4.7, 0, 1.1],
-      [-6.9, -4.7, 2.55, 3.4],
-      [-4.7, -1.1, 0, 3.4],
+      [-10.0, -7.4, 0, 3.4],
+      [-7.4, -5.2, 0, 1.1],
+      [-7.4, -5.2, 2.55, 3.4],
+      [-5.2, -1.1, 0, 3.4],
       [-1.1, 1.1, 0, 1.1],
       [-1.1, 1.1, 2.55, 3.4],
-      [1.1, 5.2, 0, 3.4],
-      [5.2, 6.6, 0, 1.75],
-      [5.2, 6.6, 2.65, 3.4],
-      [6.6, 9.24, 0, 3.4],
+      [1.1, 5.9, 0, 3.4],
+      [5.9, 7.3, 0, 1.75],
+      [5.9, 7.3, 2.65, 3.4],
+      [7.3, 10.24, 0, 3.4],
     ]
     for (const [x0, x1, y0, y1] of northSegs) {
-      makeBox(x1 - x0, y1 - y0, 0.24, wallMat, (x0 + x1) / 2, (y0 + y1) / 2, -6.12, {
+      makeBox(x1 - x0, y1 - y0, 0.24, wallMat, (x0 + x1) / 2, (y0 + y1) / 2, -6.62, {
         parent: this.group,
         outline: 0.018,
       })
     }
-    makeBox(18.48, 0.1, 0.3, wallTrim, 0, 3.45, -6.12, { parent: this.group, cast: false })
-    makeBox(18.0, 0.16, 0.05, baseboardMat, 0, 0.08, -5.98, { parent: this.group, cast: false })
+    makeBox(20.48, 0.1, 0.3, wallTrim, 0, 3.45, -6.62, { parent: this.group, cast: false })
+    makeBox(20.0, 0.16, 0.05, baseboardMat, 0, 0.08, -6.48, { parent: this.group, cast: false })
 
-    // Bedroom & study large curtained windows
-    for (const wx of [-5.8, 0.0]) {
-      makeBox(2.36, 0.1, 0.34, wallTrim, wx, 1.1, -6.1, { parent: this.group })
-      makeBox(2.26, 0.08, 0.28, wallTrim, wx, 2.53, -6.12, { parent: this.group, cast: false })
-      makeBox(0.08, 1.45, 0.28, wallTrim, wx - 1.09, 1.82, -6.12, { parent: this.group, cast: false })
-      makeBox(0.08, 1.45, 0.28, wallTrim, wx + 1.09, 1.82, -6.12, { parent: this.group, cast: false })
-      makeBox(0.06, 1.4, 0.12, toonMat(0xfaf0df), wx, 1.82, -6.12, { parent: this.group, cast: false })
-      makeBox(2.12, 0.06, 0.12, toonMat(0xfaf0df), wx, 1.82, -6.12, { parent: this.group, cast: false })
+    // 卧室与书房带窗帘采光窗
+    for (const wx of [-6.3, 0.0]) {
+      makeBox(2.36, 0.1, 0.34, wallTrim, wx, 1.1, -6.6, { parent: this.group })
+      makeBox(2.26, 0.08, 0.28, wallTrim, wx, 2.53, -6.62, { parent: this.group, cast: false })
+      makeBox(0.08, 1.45, 0.28, wallTrim, wx - 1.09, 1.82, -6.62, { parent: this.group, cast: false })
+      makeBox(0.08, 1.45, 0.28, wallTrim, wx + 1.09, 1.82, -6.62, { parent: this.group, cast: false })
+      makeBox(0.06, 1.4, 0.12, toonMat(0xfaf0df), wx, 1.82, -6.62, { parent: this.group, cast: false })
+      makeBox(2.12, 0.06, 0.12, toonMat(0xfaf0df), wx, 1.82, -6.62, { parent: this.group, cast: false })
 
       const paneMat = new THREE.MeshBasicMaterial({ color: 0x3b5888, transparent: true, opacity: 0.55 })
       this.windowGlassMats.push(paneMat)
-      makeBox(2.1, 1.38, 0.04, paneMat, wx, 1.82, -6.14, { parent: this.group, cast: false, recv: false })
+      makeBox(2.1, 1.38, 0.04, paneMat, wx, 1.82, -6.64, { parent: this.group, cast: false, recv: false })
 
       const curMat = toonMat(0xf4c9a8)
-      makeBox(0.32, 1.65, 0.1, curMat, wx - 1.0, 1.82, -5.94, { parent: this.group, cast: false })
-      makeBox(0.32, 1.65, 0.1, curMat, wx + 1.0, 1.82, -5.94, { parent: this.group, cast: false })
+      makeBox(0.32, 1.65, 0.1, curMat, wx - 1.0, 1.82, -6.44, { parent: this.group, cast: false })
+      makeBox(0.32, 1.65, 0.1, curMat, wx + 1.0, 1.82, -6.44, { parent: this.group, cast: false })
     }
-    // Bathroom high transom window
+    // 卫生间高窗
     const bPane = new THREE.MeshBasicMaterial({ color: 0x3b5888, transparent: true, opacity: 0.55 })
     this.windowGlassMats.push(bPane)
-    makeBox(1.32, 0.84, 0.04, bPane, 5.9, 2.2, -6.14, { parent: this.group, cast: false, recv: false })
-    makeBox(1.46, 0.08, 0.28, wallTrim, 5.9, 1.75, -6.12, { parent: this.group })
-    makeBox(1.46, 0.08, 0.28, wallTrim, 5.9, 2.65, -6.12, { parent: this.group })
+    makeBox(1.32, 0.84, 0.04, bPane, 6.6, 2.2, -6.64, { parent: this.group, cast: false, recv: false })
+    makeBox(1.46, 0.08, 0.28, wallTrim, 6.6, 1.75, -6.62, { parent: this.group })
+    makeBox(1.46, 0.08, 0.28, wallTrim, 6.6, 2.65, -6.62, { parent: this.group })
 
-    // Clean low cutaway East bathroom wall (z: -6.0..0.0) & South front perimeter wall (x: -9.0..4.6)
-    // so the apartment reads as a complete, sealed box without blocking camera view!
+    // 东侧卫生间低矮切面外墙 (x = +10.12, z: -6.5..0.12) & 南侧低矮切面外墙 (z = +6.62)
     const lowH = 0.72
-    makeBox(0.24, 1.5, 6.12, wallMat, 9.12, 0.75, -3.06, { parent: this.group, outline: 0.015 })
-    makeBox(0.28, 0.08, 6.2, wallTrim, 9.12, 1.54, -3.06, { parent: this.group, cast: false })
+    makeBox(0.24, 1.5, 6.62, wallMat, 10.12, 0.75, -3.19, { parent: this.group, outline: 0.015 })
+    makeBox(0.28, 0.08, 6.7, wallTrim, 10.12, 1.54, -3.19, { parent: this.group, cast: false })
 
-    // South perimeter low wall with real main entrance door threshold at x in [-2.05, -0.75]
-    makeBox(6.95, lowH, 0.24, wallMat, -5.525, lowH / 2, 6.12, { parent: this.group, outline: 0.015 })
-    makeBox(7.0, 0.08, 0.28, wallTrim, -5.525, lowH + 0.04, 6.12, { parent: this.group, cast: false })
-    makeBox(5.35, lowH, 0.24, wallMat, 1.925, lowH / 2, 6.12, { parent: this.group, outline: 0.015 })
-    makeBox(5.4, 0.08, 0.28, wallTrim, 1.925, lowH + 0.04, 6.12, { parent: this.group, cast: false })
-    // Entrance security door (cutaway height with dark walnut frame + steel threshold)
-    makeBox(1.3, 0.06, 0.26, toonMat(0x5a4638), -1.4, 0.03, 6.12, { parent: this.group })
-    makeBox(0.1, lowH + 0.14, 0.28, toonMat(0x5c3c28), -2.02, (lowH + 0.14) / 2, 6.12, { parent: this.group })
-    makeBox(0.1, lowH + 0.14, 0.28, toonMat(0x5c3c28), -0.78, (lowH + 0.14) / 2, 6.12, { parent: this.group })
-    makeBox(1.16, lowH + 0.06, 0.1, toonMat(0x784a32), -1.4, (lowH + 0.06) / 2, 6.12, { parent: this.group, outline: 0.012 })
+    // 南外墙与入户防盗门（门洞 x ∈ [-2.65, -1.35]）
+    makeBox(7.35, lowH, 0.24, wallMat, -6.325, lowH / 2, 6.62, { parent: this.group, outline: 0.015 })
+    makeBox(7.4, 0.08, 0.28, wallTrim, -6.325, lowH + 0.04, 6.62, { parent: this.group, cast: false })
+    makeBox(6.35, lowH, 0.24, wallMat, 1.825, lowH / 2, 6.62, { parent: this.group, outline: 0.015 })
+    makeBox(6.4, 0.08, 0.28, wallTrim, 1.825, lowH + 0.04, 6.62, { parent: this.group, cast: false })
+    makeBox(1.3, 0.06, 0.26, toonMat(0x5a4638), -2.0, 0.03, 6.62, { parent: this.group })
+    makeBox(0.1, lowH + 0.14, 0.28, toonMat(0x5c3c28), -2.62, (lowH + 0.14) / 2, 6.62, { parent: this.group })
+    makeBox(0.1, lowH + 0.14, 0.28, toonMat(0x5c3c28), -1.38, (lowH + 0.14) / 2, 6.62, { parent: this.group })
+    makeBox(1.16, lowH + 0.06, 0.1, toonMat(0x784a32), -2.0, (lowH + 0.06) / 2, 6.62, { parent: this.group, outline: 0.012 })
 
-    // 4. COMPLETE, SEALED Interior Partition Walls (uniform height 2.35, ZERO random missing chunks!)
+    // 4. 室内实墙隔断与全净空门洞（统一高度 2.35）
     const partMat = toonMat(0xf4e7d2)
     const wallH = 2.35
     const addSolidWall = (x: number, z: number, w: number, d: number) => {
@@ -367,55 +364,53 @@ export class HomeDiorama {
       makeBox(w + 0.04, 0.07, d + 0.04, wallTrim, x, wallH + 0.035, z, { parent: this.group, cast: false })
     }
 
-    // Back-row vertical solid walls (Bedroom|Study at x=-3.0, Study|Bath at x=+3.0)
-    addSolidWall(-3.0, -3.0, 0.18, 6.0)
-    addSolidWall(3.0, -3.0, 0.18, 6.0)
+    // 北排竖向实墙（卧室|书房 x=-3.5，书房|卫生间 x=+3.5）
+    addSolidWall(-3.5, -3.25, 0.18, 6.5)
+    addSolidWall(3.5, -3.25, 0.18, 6.5)
 
-    // Mid horizontal spine wall (z = 0.0, full span x = -9.0 .. +9.0) with 3 REAL FRAMED DOORS!
-    // Segments:
-    // [-9.0, -4.65] Kitchen/Bedroom solid wall
-    // [-4.65, -3.4] Bedroom Door (center -4.025, width 1.25)
-    // [-3.4, -2.55] Solid pillar connecting x=-3.0 partition
-    // [-2.55, -1.3] Study Door (center -1.925, width 1.25)  <-- Study is NO LONGER SEALED!
-    // [-1.3, +3.35] Complete Living Room sofa backdrop wall (length 4.65!)
-    // [+3.35, +4.55] Bathroom Door with frosted glass (center +3.95, width 1.20)
-    // [+4.55, +9.0] Bathroom/Balcony solid wall
-    addSolidWall(-6.825, 0.0, 4.35, 0.18)
-    this.addHorizontalDoorway(-4.025, 0.0, wallH, 1.25, 2.02, { swingDir: 1, openAngle: 0.72 })
-    addSolidWall(-2.975, 0.0, 0.85, 0.18)
-    this.addHorizontalDoorway(-1.925, 0.0, wallH, 1.25, 2.02, { swingDir: 1, openAngle: 0.68 })
-    addSolidWall(1.025, 0.0, 4.65, 0.18)
-    this.addHorizontalDoorway(3.95, 0.0, wallH, 1.2, 2.02, {
+    // 中央横向隔墙 (z = 0.0, 跨度 -10.0..+10.0)：
+    // [-10.0, -4.90] 厨房|卧室实墙
+    // [-4.90, -3.65] 卧室门（中心 -4.275，宽 1.25，门前完全净空！）
+    // [-3.65, -3.35] 连接竖墙实墙垛
+    // [-3.35, -2.15] 书房门（中心 -2.75，宽 1.20，门前完全净空！）
+    // [-2.15, +3.65] 客厅 5.80m 超级实墙背景（依次稳放落地灯、三人沙发、正面朝南鱼缸，绝不挡门！）
+    // [+3.65, +4.85] 卫生间磨砂门（中心 +4.25，宽 1.20，门前完全净空！）
+    // [+4.85, +10.0] 卫生间|阳台实墙
+    addSolidWall(-7.45, 0.0, 5.1, 0.18)
+    this.addHorizontalDoorway(-4.275, 0.0, wallH, 1.25, 2.02, { swingDir: 1, openAngle: 0.72 })
+    addSolidWall(-3.5, 0.0, 0.3, 0.18)
+    this.addHorizontalDoorway(-2.75, 0.0, wallH, 1.2, 2.02, { swingDir: 1, openAngle: 0.68 })
+    addSolidWall(0.75, 0.0, 5.8, 0.18)
+    this.addHorizontalDoorway(4.25, 0.0, wallH, 1.2, 2.02, {
       frosted: true,
       swingDir: 1,
       openAngle: 0.58,
       leafColor: 0xdccbb4,
     })
-    addSolidWall(6.775, 0.0, 4.45, 0.18)
+    addSolidWall(7.425, 0.0, 5.15, 0.18)
 
-    // Kitchen | Living Room full partition at x = -4.6 (z: 0.0 .. 6.0) with black-framed sliding glass door!
-    // Solid north segment z in [0.0, 2.1] (holds fridge cleanly inside kitchen & sideboard in living room!)
-    addSolidWall(-4.6, 1.05, 0.18, 2.1)
-    this.addVerticalSlidingDoor(-4.6, 3.25, wallH, 2.3, 0x454a54)
-    addSolidWall(-4.6, 5.2, 0.18, 1.6)
+    // 厨房|客厅隔墙 (x = -5.0, z: 0.0..6.5)：推拉玻璃门设于北偏中 [1.15, 3.35]，南侧留 3.15m 实墙放玄关储物柜！
+    addSolidWall(-5.0, 0.575, 0.18, 1.15)
+    this.addVerticalSlidingDoor(-5.0, 2.25, wallH, 2.2, 0x454a54)
+    addSolidWall(-5.0, 4.925, 0.18, 3.15)
 
-    // Living Room | Balcony full partition at x = +4.6 (z: 0.0 .. 6.0) with wide wooden sliding glass doors!
-    addSolidWall(4.6, 0.65, 0.18, 1.3)
-    this.addVerticalSlidingDoor(4.6, 3.15, wallH, 3.7, 0x8e603b)
-    addSolidWall(4.6, 5.5, 0.18, 1.0)
+    // 客厅|阳台隔墙 (x = +5.0, z: 0.0..6.5)：3.80m 宽落地玻璃推拉门 [1.35, 5.15]，内外 100% 畅通无遮挡！
+    addSolidWall(5.0, 0.675, 0.18, 1.35)
+    this.addVerticalSlidingDoor(5.0, 3.25, wallH, 3.8, 0x8e603b)
+    addSolidWall(5.0, 5.825, 0.18, 1.35)
 
-    // Balcony wood + glass railing (east x=9.05 & south z=6.05)
+    // 阳台木+玻璃护栏（东侧 x=10.05 & 南侧 z=6.55）
     const railWood = toonMat(0x8a6042)
     const railGlass = new THREE.MeshBasicMaterial({ color: 0xbfe4f7, transparent: true, opacity: 0.28, depthWrite: false })
-    makeBox(0.12, 0.1, 6.05, railWood, 9.05, 1.02, 3.02, { parent: this.group })
-    makeBox(0.05, 0.92, 5.85, railGlass, 9.05, 0.5, 3.02, { parent: this.group, cast: false, recv: false })
-    makeBox(4.5, 0.1, 0.12, railWood, 6.8, 1.02, 6.05, { parent: this.group })
-    makeBox(4.35, 0.92, 0.05, railGlass, 6.8, 0.5, 6.05, { parent: this.group, cast: false, recv: false })
-    for (const [px, pz] of [[9.05, 0.08], [9.05, 3.0], [9.05, 6.05], [6.8, 6.05], [4.6, 6.05]]) {
+    makeBox(0.12, 0.1, 6.55, railWood, 10.05, 1.02, 3.275, { parent: this.group })
+    makeBox(0.05, 0.92, 6.35, railGlass, 10.05, 0.5, 3.275, { parent: this.group, cast: false, recv: false })
+    makeBox(5.05, 0.1, 0.12, railWood, 7.525, 1.02, 6.55, { parent: this.group })
+    makeBox(4.9, 0.92, 0.05, railGlass, 7.525, 0.5, 6.55, { parent: this.group, cast: false, recv: false })
+    for (const [px, pz] of [[10.05, 0.08], [10.05, 3.25], [10.05, 6.55], [7.5, 6.55], [5.0, 6.55]]) {
       makeBox(0.14, 1.06, 0.14, railWood, px, 0.53, pz, { parent: this.group })
     }
 
-    // Living room framed sunset painting centered on sofa backdrop wall
+    // 客厅沙发正上方日落挂画（与沙发中心 x = +0.30 精准居中对齐）
     const artTex = canvasTex(96, 64, (g) => {
       g.fillStyle = '#f6dfc0'
       g.fillRect(0, 0, 96, 64)
@@ -426,33 +421,33 @@ export class HomeDiorama {
       g.fillStyle = '#6c8e6b'
       g.fillRect(0, 42, 96, 22)
     })
-    makeBox(1.45, 0.96, 0.07, wallTrim, 0.7, 1.56, 0.12, { parent: this.group, cast: false })
-    makeBox(1.26, 0.78, 0.09, new THREE.MeshBasicMaterial({ map: artTex }), 0.7, 1.56, 0.13, {
+    makeBox(1.45, 0.96, 0.07, wallTrim, 0.3, 1.56, 0.12, { parent: this.group, cast: false })
+    makeBox(1.26, 0.78, 0.09, new THREE.MeshBasicMaterial({ map: artTex }), 0.3, 1.56, 0.13, {
       parent: this.group,
       cast: false,
     })
 
-    // 阳台角落精致盆栽（KayKit 仙人掌/绿植组合，告别生硬大方块）
-    modelLib.mount(this.group, 'kf:cactus-med', { x: 8.22, y: 0, z: 5.25, rotY: -0.4, scale: 1.08 })
-    modelLib.mount(this.group, 'kf:cactus-small', { x: 8.28, y: 0, z: 4.32, rotY: 0.5, scale: 1.05 })
+    // 阳台东南角精致盆栽（KayKit 仙人掌/绿植组合）
+    modelLib.mount(this.group, 'kf:cactus-med', { x: 9.12, y: 0, z: 5.65, rotY: -0.4, scale: 1.08 })
+    modelLib.mount(this.group, 'kf:cactus-small', { x: 9.18, y: 0, z: 4.65, rotY: 0.5, scale: 1.05 })
 
-    // Snow ledges
+    // 雪天墙顶与护栏积雪
     const snowMat = toonMat(0xf4faff)
-    makeBox(18.5, 0.16, 0.34, snowMat, 0, 3.56, -6.12, { parent: this.snowCapGroup, cast: false })
-    makeBox(0.34, 0.16, 12.5, snowMat, -9.12, 3.56, 0, { parent: this.snowCapGroup, cast: false })
-    makeBox(0.22, 0.1, 6.05, snowMat, 9.05, 1.1, 3.02, { parent: this.snowCapGroup, cast: false })
-    makeBox(4.5, 0.1, 0.22, snowMat, 6.8, 1.1, 6.05, { parent: this.snowCapGroup, cast: false })
+    makeBox(20.5, 0.16, 0.34, snowMat, 0, 3.56, -6.62, { parent: this.snowCapGroup, cast: false })
+    makeBox(0.34, 0.16, 13.5, snowMat, -10.12, 3.56, 0, { parent: this.snowCapGroup, cast: false })
+    makeBox(0.22, 0.1, 6.55, snowMat, 10.05, 1.1, 3.275, { parent: this.snowCapGroup, cast: false })
+    makeBox(5.05, 0.1, 0.22, snowMat, 7.525, 1.1, 6.55, { parent: this.snowCapGroup, cast: false })
 
-    // Warm interior ceiling lighting
-    const livingPt = new THREE.PointLight(0xffcb82, 3.4, 17, 1.4)
-    livingPt.position.set(0.6, 3.6, 2.8)
+    // 室内暖光照明
+    const livingPt = new THREE.PointLight(0xffcb82, 3.5, 19, 1.4)
+    livingPt.position.set(0.3, 3.8, 3.0)
     this.group.add(livingPt)
-    this.warmLights.push({ light: livingPt, base: 3.4 })
+    this.warmLights.push({ light: livingPt, base: 3.5 })
 
-    const studyPt = new THREE.PointLight(0xffd496, 1.9, 12, 1.5)
-    studyPt.position.set(-0.2, 3.2, -3.3)
+    const studyPt = new THREE.PointLight(0xffd496, 2.0, 14, 1.5)
+    studyPt.position.set(0.0, 3.4, -3.4)
     this.group.add(studyPt)
-    this.warmLights.push({ light: studyPt, base: 1.9 })
+    this.warmLights.push({ light: studyPt, base: 2.0 })
   }
 
   private clearFurniture(): void {
@@ -565,15 +560,15 @@ export class HomeDiorama {
 
     if (k === 'bed') {
       // KayKit CC0 精致双人木床 + 枕头被褥，床头紧贴卧室北墙
-      modelLib.mount(g, 'kf:bed-double', { x: 0, y: 0, z: 0, scale: [0.82, 0.92, 0.94], inspect })
+      modelLib.mount(g, 'kf:bed-double', { x: 0, y: 0, z: 0, scale: [0.84, 0.92, 0.96], inspect })
       // 卧室温馨椭圆编织地毯与北墙挂画点缀
-      modelLib.mount(g, 'kf:rug-oval', { x: 1.65, y: 0.01, z: 1.55, scale: [0.76, 0.4, 0.72] })
-      modelLib.mount(g, 'kf:frame-med', { x: 0, y: 1.62, z: -1.42, scale: 0.85 })
-      g.position.set(-7.55, 0, -4.42)
+      modelLib.mount(g, 'kf:rug-oval', { x: 1.7, y: 0.01, z: 1.75, scale: [0.78, 0.4, 0.74] })
+      modelLib.mount(g, 'kf:frame-med', { x: 0, y: 1.62, z: -1.45, scale: 0.85 })
+      g.position.set(-8.45, 0, -4.9)
     } else if (k === 'wardrobe') {
-      // Sculta 精雕冠顶双门原木大衣柜，背贴卧室东隔墙 (x=-3.1) 朝向卧室内部
+      // Sculta 精雕冠顶双门原木大衣柜，背贴卧室东隔墙 (x=-3.5) 偏北，远离南侧卧室门
       modelLib.mount(g, 'scu:home-wardrobe', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [1.08, 1.0, 1.0], inspect })
-      g.position.set(-3.62, 0, -3.5)
+      g.position.set(-4.12, 0, -4.15)
       if (profile?.wardrobe?.length) {
         inspect.lines = ['衣柜里的衣服：', ...profile.wardrobe.map((w) => `• ${w.name}${w.wearing ? '（正穿着）' : ''}`)]
       }
@@ -589,42 +584,42 @@ export class HomeDiorama {
       this.warmLights.push({ light: pt, base: 2.4 })
       this.glowSprites.push({ sprite: spr, base: 0.42 })
       g.add(pt)
-      g.position.set(-5.65, 0, -5.52)
+      g.position.set(-6.35, 0, -5.98)
     } else if (k === 'box') {
       makeBox(0.38, 0.26, 0.34, toonMat(0xe59073), 0.22, 0.81, 0.08, { parent: g, outline: 0.012 })
       makeBox(0.4, 0.28, 0.08, toonMat(0xf8db8e), 0.22, 0.82, 0.08, { parent: g, cast: false })
       makeBox(0.08, 0.28, 0.36, toonMat(0xf8db8e), 0.22, 0.82, 0.08, { parent: g, cast: false })
-      g.position.set(-5.65, 0, -5.52)
+      g.position.set(-6.35, 0, -5.98)
       inspect.lines.push('床头珍藏的小礼盒')
     } else if (k === 'desk') {
-      // KayKit 原木长书桌 + 实木靠背椅 + 精装书叠 + 小盆栽 + 西墙靠墙书架
-      modelLib.mount(g, 'kf:table-long', { x: 0, y: 0, z: 0, scale: [0.88, 0.88, 0.56], inspect })
-      modelLib.mount(g, 'kf:chair-wood', { x: -0.2, y: 0, z: 0.92, rotY: Math.PI, scale: 0.94, inspect })
-      modelLib.mount(g, 'kf:book-set', { x: -0.45, y: 0.88, z: -0.05, rotY: 0.18, scale: 0.68, inspect })
-      modelLib.mount(g, 'kf:cactus-small', { x: -1.02, y: 0.88, z: -0.2, scale: 0.72, inspect })
-      modelLib.mount(g, 'kf:shelf-large', { x: -2.28, y: 0, z: 2.55, rotY: Math.PI / 2, scale: 0.96, inspect })
-      g.position.set(-0.35, 0, -5.36)
+      // KayKit 原木长书桌 + 实木靠背椅 + 精装书叠 + 小盆栽 + 西墙靠北书架（远离书房门）
+      modelLib.mount(g, 'kf:table-long', { x: 0, y: 0, z: 0, scale: [0.9, 0.88, 0.56], inspect })
+      modelLib.mount(g, 'kf:chair-wood', { x: -0.2, y: 0, z: 0.94, rotY: Math.PI, scale: 0.94, inspect })
+      modelLib.mount(g, 'kf:book-set', { x: -0.46, y: 0.88, z: -0.05, rotY: 0.18, scale: 0.68, inspect })
+      modelLib.mount(g, 'kf:cactus-small', { x: -1.04, y: 0.88, z: -0.2, scale: 0.72, inspect })
+      modelLib.mount(g, 'kf:shelf-large', { x: -2.96, y: 0, z: 2.15, rotY: Math.PI / 2, scale: 0.96, inspect })
+      g.position.set(0.0, 0, -5.82)
       inspect.lines.push('每晚写日记、看书的原木书桌')
     } else if (k === 'piggy_bank') {
       // Sculta 精雕圆滚滚粉色小猪存钱罐（带投币口、猪鼻、尖耳）
-      modelLib.mount(g, 'scu:home-piggy', { x: 0.76, y: 0.88, z: -0.14, rotY: -0.45, scale: 0.92, inspect })
-      g.position.set(-0.35, 0, -5.36)
+      modelLib.mount(g, 'scu:home-piggy', { x: 0.78, y: 0.88, z: -0.14, rotY: -0.45, scale: 0.92, inspect })
+      g.position.set(0.0, 0, -5.82)
     } else if (k === 'sofabed') {
       // KayKit 薄荷绿沙发床，背贴书房东墙朝向书房内
-      modelLib.mount(g, 'kf:couch', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [0.84, 0.88, 0.8], tint: 0xb6dec0, inspect })
-      g.position.set(2.18, 0, -2.65)
+      modelLib.mount(g, 'kf:couch', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [0.86, 0.88, 0.82], tint: 0xb6dec0, inspect })
+      g.position.set(2.68, 0, -3.05)
     } else if (k === 'sofa') {
-      // KayKit 暖色抱枕三人沙发 + 旁边温馨落地灯（北墙保留居中像素日落挂画）
-      modelLib.mount(g, 'kf:couch-pillows', { x: 0, y: 0, z: 0, scale: [1.14, 0.94, 0.82], tint: 0xffead6, inspect })
-      modelLib.mount(g, 'kf:lamp-standing', { x: -2.18, y: 0, z: -0.1, scale: 0.88, inspect })
-      const standSpr = makeGlowSprite(0xffdc96, 1.35, -2.18, 2.05, -0.1, 0.34, g)
+      // KayKit 暖色抱枕三人沙发 + 左侧温馨落地灯（均稳放于北侧 5.8m 实墙前，远离书房门！）
+      modelLib.mount(g, 'kf:couch-pillows', { x: 0, y: 0, z: 0, scale: [1.08, 0.94, 0.82], tint: 0xffead6, inspect })
+      modelLib.mount(g, 'kf:lamp-standing', { x: -1.75, y: 0, z: -0.12, scale: 0.88, inspect })
+      const standSpr = makeGlowSprite(0xffdc96, 1.35, -1.75, 2.05, -0.12, 0.34, g)
       this.glowSprites.push({ sprite: standSpr, base: 0.34 })
-      g.position.set(0.7, 0, 0.76)
+      g.position.set(0.3, 0, 0.82)
     } else if (k === 'coffee_table') {
-      // KayKit 低矮木茶几（桌面高 0.52m，精准承托竹棋盘与功夫茶具）+ 客厅条纹编织地毯
+      // KayKit 低矮木茶几（正对沙发居中）+ 客厅条纹编织地毯
       modelLib.mount(g, 'kf:table-low', { x: 0, y: 0, z: 0, scale: [1.06, 1.04, 0.86], inspect })
       modelLib.mount(g, 'kf:rug-stripes', { x: 0, y: 0.01, z: -0.05, scale: [1.32, 0.45, 1.32] })
-      g.position.set(0.7, 0, 2.75)
+      g.position.set(0.3, 0, 3.05)
     } else if (k === 'chessboard') {
       const boardTex = canvasTex(128, 128, (ctx) => {
         ctx.fillStyle = '#e7c47f'
@@ -657,7 +652,7 @@ export class HomeDiorama {
       const bowlW = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.12, 10), toonMat(0xf4f4f6))
       bowlW.position.set(0.86, 0.59, 0.22)
       g.add(bowlB, bowlW)
-      g.position.set(0.7, 0, 2.75)
+      g.position.set(0.3, 0, 3.05)
       inspect.lines.push('从福来棋牌室买回来的竹制折叠棋盘与两盒玻璃棋子')
     } else if (k === 'tea_set') {
       makeBox(0.64, 0.05, 0.46, toonMat(0x7b4f30), -0.82, 0.555, 0, { parent: g, outline: 0.01 })
@@ -668,27 +663,27 @@ export class HomeDiorama {
       const cup2 = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.1, 8), toonMat(0xfff9f0))
       cup2.position.set(-0.65, 0.63, 0.09)
       g.add(pot, cup1, cup2)
-      g.position.set(0.7, 0, 2.75)
+      g.position.set(0.3, 0, 3.05)
     } else if (k === 'cabinet') {
-      // KayKit 平顶原木储物柜（高度 1.00m，顶部精准摆放收音机与小兔玩偶）
+      // 玄关储物柜稳贴厨房南段实墙 (x=-5.0, z∈[3.35, 6.5])，彻底远离卧室门与厨房推拉门！
       modelLib.mount(g, 'kf:cabinet-medium', { x: 0, y: 0, z: 0, rotY: Math.PI / 2, scale: [0.84, 1.0, 0.82], inspect })
-      g.position.set(-4.08, 0, 1.28)
+      g.position.set(-4.42, 0, 4.92)
     } else if (k === 'radio') {
-      // Sculta 精雕复古胡桃木收音机（带发光调频窗、黄铜旋钮、斜天线）
+      // Sculta 精雕复古胡桃木收音机（置于玄关储物柜顶面北侧）
       modelLib.mount(g, 'scu:home-radio', { x: 0, y: 1.0, z: -0.38, rotY: Math.PI / 2, scale: 0.96, inspect })
-      g.position.set(-4.08, 0, 1.28)
+      g.position.set(-4.42, 0, 4.92)
     } else if (k === 'plushie') {
-      // Sculta 精雕软萌垂耳小兔子玩偶
+      // Sculta 精雕软萌垂耳小兔子玩偶（置于玄关储物柜顶面南侧）
       modelLib.mount(g, 'scu:home-plushie', { x: 0, y: 1.0, z: 0.36, rotY: Math.PI / 2, scale: 0.96, inspect })
-      g.position.set(-4.08, 0, 1.28)
+      g.position.set(-4.42, 0, 4.92)
     } else if (k === 'fishtank') {
-      // 保留动态金鱼与上升气泡，底柜升级为 KayKit 原木储物柜托座！
-      modelLib.mount(g, 'kf:cabinet-medium', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [0.92, 0.96, 0.86], tint: 0xe6c8a8, inspect })
+      // 松间木作双层鱼缸移至沙发东侧北实墙前，正面朝南面向客厅！彻底解放阳台大玻璃推拉门与卫生间门！
+      modelLib.mount(g, 'kf:cabinet-medium', { x: 0, y: 0, z: 0, rotY: -Math.PI / 2, scale: [0.88, 0.96, 0.84], tint: 0xe6c8a8, inspect })
       const waterMat = new THREE.MeshBasicMaterial({ color: 0x7ae2f2, transparent: true, opacity: 0.45, depthWrite: false })
-      makeBox(0.76, 0.92, 1.62, waterMat, 0, 1.44, 0, { parent: g, cast: false, recv: false })
-      makeBox(0.84, 0.09, 1.72, toonMat(0x5a3a23), 0, 1.94, 0, { parent: g, outline: 0.012 })
-      makeBox(0.14, 0.52, 0.14, toonMat(0x4cb06d), 0.08, 1.24, -0.48, { parent: g, cast: false })
-      makeBox(0.14, 0.44, 0.14, toonMat(0x64ca82), -0.1, 1.2, 0.46, { parent: g, cast: false })
+      makeBox(0.74, 0.92, 1.54, waterMat, 0, 1.44, 0, { parent: g, cast: false, recv: false })
+      makeBox(0.82, 0.09, 1.64, toonMat(0x5a3a23), 0, 1.94, 0, { parent: g, outline: 0.012 })
+      makeBox(0.14, 0.52, 0.14, toonMat(0x4cb06d), 0.08, 1.24, -0.44, { parent: g, cast: false })
+      makeBox(0.14, 0.44, 0.14, toonMat(0x64ca82), -0.1, 1.2, 0.42, { parent: g, cast: false })
       const tankLight = new THREE.PointLight(0x82ebff, 1.8, 6.5, 1.5)
       tankLight.position.set(-0.2, 1.55, 0)
       const tankGlow = makeGlowSprite(0x8cf0ff, 1.7, 0, 1.48, 0, 0.32, g)
@@ -704,22 +699,23 @@ export class HomeDiorama {
         this.fishMeshes.push({
           mesh: fish,
           center: new THREE.Vector3(0, 1.38 + i * 0.18, 0),
-          radius: 0.42 + i * 0.12,
+          radius: 0.4 + i * 0.12,
           speed: 1.35 + i * 0.45,
           phase: i * Math.PI,
         })
       }
       for (let i = 0; i < 4; i++) {
-        const bub = makeBox(0.06, 0.06, 0.06, new THREE.MeshBasicMaterial({ color: 0xeaffff }), 0, 1.05 + i * 0.18, -0.45 + i * 0.28, {
+        const bub = makeBox(0.06, 0.06, 0.06, new THREE.MeshBasicMaterial({ color: 0xeaffff }), 0, 1.05 + i * 0.18, -0.42 + i * 0.26, {
           parent: g,
           cast: false,
         })
         this.tankBubbles.push({ mesh: bub, baseY: 1.02, topY: 1.84, speed: 0.28 + i * 0.05 })
       }
-      g.position.set(3.85, 0, 1.7)
+      g.rotation.y = Math.PI / 2
+      g.position.set(2.68, 0, 0.72)
       inspect.lines.push('松间木作双层鱼缸，两条小金鱼在水草间吐泡泡')
     } else if (k === 'stove') {
-      // Sculta 精雕整体厨房灶台橱柜 + 亮红珐琅双耳汤锅 + 小煎锅（完美衔接做饭热气！）
+      // Sculta 精雕整体厨房灶台橱柜 + 亮红珐琅双耳汤锅 + 小煎锅（贴西墙北段避开西窗）
       modelLib.mount(g, 'scu:home-stove', { x: 0, y: 0, z: 0, rotY: Math.PI / 2, scale: [1.18, 1.0, 1.05], inspect })
       makeBox(0.62, 0.72, 2.0, toonMat(0xe5d3b7), -0.2, 2.45, -0.2, { parent: g, outline: 0.014 })
       for (let i = 0; i < 3; i++) {
@@ -735,23 +731,23 @@ export class HomeDiorama {
         )
         this.steamPuffs.push({ mesh: puff, baseY: 1.52, phase: i * 1.1 })
       }
-      g.position.set(-8.42, 0, 1.5)
+      g.position.set(-9.42, 0, 1.65)
     } else if (k === 'sink') {
       if (roomName === '厨房') {
-        // Sculta 精雕凹槽陶瓷洗碗台 + 天鹅颈镀铬水龙头
+        // Sculta 精雕凹槽陶瓷洗碗台 + 天鹅颈镀铬水龙头（西窗采光位）
         modelLib.mount(g, 'scu:home-sink', { x: 0, y: 0, z: 0, rotY: Math.PI / 2, scale: [1.45, 1.0, 1.1], inspect })
-        g.position.set(-8.42, 0, 3.85)
+        g.position.set(-9.42, 0, 4.35)
       } else {
         // 卫生间 Sculta 精雕陶瓷洗手台 + 天鹅颈水龙头 + 壁挂木框浴镜
         modelLib.mount(g, 'scu:home-sink', { x: 0, y: 0, z: 0, rotY: 0, scale: [1.16, 1.0, 1.0], inspect })
         makeBox(1.2, 0.96, 0.08, toonMat(0x9a7554), 0, 1.84, -0.36, { parent: g })
         makeBox(1.04, 0.82, 0.1, new THREE.MeshBasicMaterial({ color: 0xcbe8f5 }), 0, 1.84, -0.34, { parent: g, cast: false })
-        g.position.set(4.5, 0, -5.52)
+        g.position.set(5.2, 0, -6.02)
       }
     } else if (k === 'fridge') {
-      // Sculta 精雕圆角复古奶油双门冰箱（含弧形拉手与彩色冰箱贴）
+      // Sculta 精雕圆角复古奶油双门冰箱（稳贴厨房北墙东角，绝不挡厨房推拉门）
       modelLib.mount(g, 'scu:home-fridge', { x: 0, y: 0, z: 0, rotY: 0, scale: 1.0, inspect })
-      g.position.set(-5.32, 0, 0.62)
+      g.position.set(-6.05, 0, 0.64)
       const homeItems = (profile?.items || []).filter((it) => it.atHome || it.isDish)
       if (homeItems.length > 0) {
         inspect.lines = ['冰箱与家里食材/菜品：', ...homeItems.slice(0, 10).map((it) => `• ${it.name}`)]
@@ -759,11 +755,11 @@ export class HomeDiorama {
     } else if (k === 'heater') {
       // Sculta 精雕壁挂式圆角热水器（带发光温度屏与三根冷热水管）
       modelLib.mount(g, 'scu:home-heater', { x: 0, y: 1.56, z: 0, rotY: 0, scale: 1.0, inspect })
-      g.position.set(7.65, 0, -5.74)
+      g.position.set(8.55, 0, -6.24)
     } else if (k === 'washer') {
       // Sculta 精雕圆角滚筒洗衣机（凹嵌玻璃滚筒门 + 旋钮 + LED）
       modelLib.mount(g, 'scu:home-washer', { x: 0, y: 0, z: 0, rotY: 0, scale: 1.04, inspect })
-      g.position.set(7.65, 0, -5.35)
+      g.position.set(8.55, 0, -5.85)
     } else if (k === 'bathtub') {
       // Sculta 精雕复古奶油陶瓷大浴缸（黄铜爪足 + 鹅颈龙头 + 木置物板 + 温水泡泡 + 小黄鸭）
       // 沿东墙中段竖放（龙头朝北靠近热水器/洗衣机水路，默认斜俯全景 100% 无遮挡可见！）
@@ -784,7 +780,7 @@ export class HomeDiorama {
         )
         this.steamPuffs.push({ mesh: puff, baseY: 0.84, phase: i * 1.6 + 0.5 })
       }
-      g.position.set(8.08, 0, -3.02)
+      g.position.set(9.06, 0, -3.15)
       inspect.lines.push('复古奶油陶瓷大浴缸，放满温水泡泡与小黄鸭，冬天泡澡最舒服啦')
     } else if (k === 'drying_rack') {
       makeBox(0.08, 1.65, 0.08, toonMat(0xc6d0d8), -0.95, 0.825, 0, { parent: g })
@@ -793,9 +789,8 @@ export class HomeDiorama {
       makeBox(0.46, 0.62, 0.12, toonMat(0x9fc2e6), -0.52, 1.24, 0, { parent: g, outline: 0.01 })
       makeBox(0.42, 0.56, 0.12, toonMat(0xf5c4b8), 0.02, 1.27, 0, { parent: g, outline: 0.01 })
       makeBox(0.4, 0.5, 0.12, toonMat(0xf8e1a6), 0.54, 1.3, 0, { parent: g, outline: 0.01 })
-      // 阳台角落点缀一盆 KayKit 治愈绿植
-      modelLib.mount(g, 'kf:cactus-med', { x: 1.45, y: 0, z: 2.35, scale: 0.95 })
-      g.position.set(6.8, 0, 0.95)
+      modelLib.mount(g, 'kf:cactus-med', { x: 1.55, y: 0, z: 2.55, scale: 0.95 })
+      g.position.set(7.5, 0, 1.05)
     } else {
       const zone = ROOM_ZONES[roomName] || ROOM_ZONES['客厅']
       const idx = extraSlotCounters[roomName] || 0
@@ -846,7 +841,7 @@ export class HomeDiorama {
     selfActor.asleep = asleep
     if (asleep) {
       selfActor.bounds = undefined
-      selfActor.group.position.set(-7.55, 0.62, -4.3)
+      selfActor.group.position.set(-8.45, 0.62, -4.8)
       selfActor.facingAngle = 0
     } else {
       selfActor.group.position.y = 0

@@ -387,12 +387,12 @@ export class DioramaEngine {
         RIGHT: THREE.MOUSE.PAN,
       }
       this.controls.panSpeed = 0.85
-      this.controls.maxDistance = 42
+      this.controls.maxDistance = 48
     }
 
     if (resetCam) {
       if (view === 'home') {
-        this.camera.position.set(14.5, 14.5, 17.5)
+        this.camera.position.set(16.0, 15.8, 19.2)
         this.controls.target.set(0, 0.9, 0.2)
       } else {
         // Cities: Skylines warm bird's-eye angle framing 猫熙痞's district & surroundings
