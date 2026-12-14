@@ -159,6 +159,7 @@ export const MODEL_CATALOG: Record<string, ModelDef> = {
   'scu:home-piggy': { url: '/models/sculta/home_piggy.glb', frontYaw: 0, defaultScale: 1.0 },
   'scu:home-radio': { url: '/models/sculta/home_radio.glb', frontYaw: 0, defaultScale: 1.0 },
   'scu:home-plushie': { url: '/models/sculta/home_plushie.glb', frontYaw: 0, defaultScale: 1.0 },
+  'scu:home-bathtub': { url: '/models/sculta/home_bathtub.glb', frontYaw: 0, defaultScale: 1.0 },
   // === KayKit Furniture Bits 1.0 (CC0, single-file GLBs, front faces +Z) ===
   'kf:bed-double': { url: '/models/kaykit-furniture/bed_double_A.glb', frontYaw: 0, defaultScale: 1.0 },
   'kf:couch-pillows': { url: '/models/kaykit-furniture/couch_pillows.glb', frontYaw: 0, defaultScale: 1.0 },

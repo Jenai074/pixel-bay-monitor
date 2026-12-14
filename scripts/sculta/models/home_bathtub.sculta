@@ -1,0 +1,72 @@
+# 室内复古奶油陶瓷泡澡浴缸（Cozy Ceramic Bathtub — 带黄铜爪足、复古鹅颈龙头、木置物板、温水泡泡与小黄鸭）
+# 坐标系：Z-up，-Y 为正面（导出 glTF 为 +Z），长 2.42m 深 1.18m 缸高 0.76m（龙头总高 1.12m）
+
+# 1. 四只暖黄铜复古圆球浴缸脚
+legs = sphere(0.11, segs=10, at=(-0.86, -0.36, 0.11))
+  | add(sphere(0.11, segs=10, at=(0.86, -0.36, 0.11)))
+  | add(sphere(0.11, segs=10, at=(-0.86, 0.36, 0.11)))
+  | add(sphere(0.11, segs=10, at=(0.86, 0.36, 0.11)))
+  | mat("tub_brass_feet", color=(0.84, 0.68, 0.34), metallic=0.68, roughness=0.35)
+
+# 2. 奶油白大圆角陶瓷缸体（真实挖空内腔 + 宽厚圆润上翻边）
+_cavity = box(2.02, 0.82, 0.62, at=(0, 0, 0), z0=0.22)
+  | bevel("vertical", 0.24, segs=3)
+
+tub_body = box(2.36, 1.14, 0.62, at=(0, 0, 0), z0=0.10)
+  | bevel("vertical", 0.32, segs=3)
+  | add(box(2.44, 1.22, 0.08, at=(0, 0, 0), z0=0.68) | bevel("vertical", 0.34, segs=3))
+  | cut(_cavity)
+  | mat("tub_ceramic", color=(0.98, 0.96, 0.92), roughness=0.30)
+
+# 3. 缸内清澈微透温热水面（浅湖蓝色）
+water = box(1.98, 0.78, 0.36, at=(0, 0, 0), z0=0.23)
+  | bevel("vertical", 0.22, segs=3)
+  | mat("tub_water", color=(0.56, 0.86, 0.94), alpha=0.76, roughness=0.16)
+
+# 4. 绵密白色泡泡簇（浮于水面左侧与右侧）
+bubbles = sphere(0.12, segs=8, at=(-0.62, -0.10, 0.60))
+  | add(sphere(0.095, segs=8, at=(-0.48, -0.18, 0.61)))
+  | add(sphere(0.085, segs=8, at=(-0.72, 0.04, 0.61)))
+  | add(sphere(0.10, segs=8, at=(-0.55, 0.12, 0.60)))
+  | add(sphere(0.08, segs=8, at=(-0.42, 0.02, 0.61)))
+  | add(sphere(0.11, segs=8, at=(0.58, -0.08, 0.60)))
+  | add(sphere(0.085, segs=8, at=(0.70, 0.05, 0.61)))
+  | add(sphere(0.075, segs=8, at=(0.48, 0.12, 0.61)))
+  | mat("tub_bubbles", color=(0.99, 0.99, 1.00), roughness=0.45)
+
+# 5. 软萌亮黄色小黄鸭（漂浮在左前温水里！）
+duck_body = sphere(0.115, segs=10, at=(-0.36, -0.06, 0.63))
+  | add(sphere(0.078, segs=10, at=(-0.265, -0.06, 0.735)))
+  | add(box(0.08, 0.03, 0.06, at=(-0.39, -0.165, 0), z0=0.62))
+  | add(box(0.08, 0.03, 0.06, at=(-0.39, 0.045, 0), z0=0.62))
+  | mat("duck_yellow", color=(0.99, 0.82, 0.18), roughness=0.45)
+
+duck_beak = box(0.072, 0.056, 0.032, at=(-0.175, -0.06, 0), z0=0.715)
+  | mat("duck_beak_orange", color=(0.95, 0.45, 0.16), roughness=0.50)
+
+duck_eyes = sphere(0.017, segs=6, at=(-0.22, -0.118, 0.76))
+  | add(sphere(0.017, segs=6, at=(-0.22, -0.002, 0.76)))
+  | mat("duck_eyes_dark", color=(0.14, 0.14, 0.18), roughness=0.30)
+
+# 6. 右端复古黄铜鹅颈水龙头 + 冷热双旋钮
+faucet = cyl(0.048, 0.34, segs=10, at=(1.08, 0.0, 0), z0=0.74)
+  | add(cyl(0.036, 0.24, segs=10, axis=x, at=(0.96, 0.0, 1.05)))
+  | add(cyl(0.032, 0.10, segs=10, at=(0.84, 0.0, 0), z0=0.96))
+  | add(cyl(0.035, 0.10, segs=10, at=(1.08, -0.18, 0), z0=0.74))
+  | add(cyl(0.035, 0.10, segs=10, at=(1.08, 0.18, 0), z0=0.74))
+  | add(cyl(0.055, 0.03, segs=10, at=(1.08, -0.18, 0), z0=0.84))
+  | add(cyl(0.055, 0.03, segs=10, at=(1.08, 0.18, 0), z0=0.84))
+  | mat("tub_faucet_brass", color=(0.88, 0.73, 0.38), metallic=0.72, roughness=0.30)
+
+# 7. 横跨缸沿的暖木浴缸置物板 + 薄荷绿沐浴露瓶 + 叠放小桃粉毛巾
+caddy_wood = box(0.34, 1.24, 0.045, at=(0.28, 0.0, 0), z0=0.76)
+  | bevel("vertical", 0.03, segs=1)
+  | mat("tub_caddy_oak", color=(0.76, 0.56, 0.36), roughness=0.72)
+
+soap_bottle = cyl(0.055, 0.16, segs=10, at=(0.28, 0.30, 0), z0=0.805)
+  | add(cyl(0.022, 0.05, segs=8, at=(0.28, 0.30, 0), z0=0.965))
+  | mat("tub_soap_mint", color=(0.50, 0.84, 0.72), roughness=0.38)
+
+folded_towel = box(0.22, 0.32, 0.08, at=(0.28, -0.18, 0), z0=0.805)
+  | bevel("vertical", 0.03, segs=1)
+  | mat("tub_towel_peach", color=(0.97, 0.76, 0.72), roughness=0.88)

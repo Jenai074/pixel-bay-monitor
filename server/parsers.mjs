@@ -146,6 +146,7 @@ export function classifyFurniture(desc) {
   if (/洗碗池|洗手池/.test(s)) return 'sink'
   if (/热水器/.test(s)) return 'heater'
   if (/洗衣机/.test(s)) return 'washer'
+  if (/浴缸|泡澡/.test(s)) return 'bathtub'
   if (/晾衣架/.test(s)) return 'drying_rack'
   if (/盆栽|花|植物|绿植/.test(s)) return 'plant'
   return 'decor'

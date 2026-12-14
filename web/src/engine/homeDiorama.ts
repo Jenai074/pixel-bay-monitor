@@ -45,7 +45,7 @@ const ROOM_ZONES: Record<string, RoomZone> = {
     maxX: 9.0,
     minZ: -6.0,
     maxZ: 0.0,
-    walkBounds: { minX: 4.1, maxX: 7.4, minZ: -3.4, maxZ: -1.2 },
+    walkBounds: { minX: 4.1, maxX: 6.4, minZ: -3.9, maxZ: -1.6 },
   },
   厨房: {
     name: '厨房',
@@ -515,18 +515,30 @@ export class HomeDiorama {
                 { desc: '热水器', kind: 'heater' },
                 { desc: '洗手池', kind: 'sink' },
                 { desc: '一台洗衣机', kind: 'washer' },
+                { desc: '一个奶油陶瓷大浴缸', kind: 'bathtub' },
               ],
             },
             { name: '阳台', items: [{ desc: '晾衣架', kind: 'drying_rack' }] },
           ]
 
-    const hash = JSON.stringify(rooms)
+    // 确保卫生间常驻奶油陶瓷浴缸（若服务器档案尚未返回浴缸则自动补充，避免重复）
+    const normalizedRooms: HomeRoomData[] = rooms.map((r) => {
+      if (r.name !== '卫生间') return r
+      const hasTub = r.items.some((it) => it.kind === 'bathtub' || /浴缸|泡澡/.test(it.desc))
+      if (hasTub) return r
+      return {
+        ...r,
+        items: [...r.items, { desc: '一个奶油陶瓷大浴缸', kind: 'bathtub' }],
+      }
+    })
+
+    const hash = JSON.stringify(normalizedRooms)
     if (hash === this.lastFurnitureHash) return
     this.lastFurnitureHash = hash
     this.clearFurniture()
 
     const extraSlotCounters: Record<string, number> = {}
-    for (const room of rooms) {
+    for (const room of normalizedRooms) {
       if (!ROOM_ZONES[room.name]) continue
       for (const item of room.items) {
         const obj = this.createFurnitureMesh(room.name, item, profile, extraSlotCounters)
@@ -752,6 +764,28 @@ export class HomeDiorama {
       // Sculta 精雕圆角滚筒洗衣机（凹嵌玻璃滚筒门 + 旋钮 + LED）
       modelLib.mount(g, 'scu:home-washer', { x: 0, y: 0, z: 0, rotY: 0, scale: 1.04, inspect })
       g.position.set(7.65, 0, -5.35)
+    } else if (k === 'bathtub') {
+      // Sculta 精雕复古奶油陶瓷大浴缸（黄铜爪足 + 鹅颈龙头 + 木置物板 + 温水泡泡 + 小黄鸭）
+      // 沿东墙中段竖放（龙头朝北靠近热水器/洗衣机水路，默认斜俯全景 100% 无遮挡可见！）
+      modelLib.mount(g, 'scu:home-bathtub', { x: 0, y: 0, z: 0, rotY: Math.PI / 2, scale: 1.0, inspect })
+      // 浴缸西侧脚边铺一块浅薄荷防滑脚垫
+      makeBox(0.68, 0.03, 1.42, toonMat(0xb6dfd6), -0.98, 0.015, 0.05, { parent: g, cast: false })
+      // 柔和缓慢升起的温热水雾粒子
+      for (let i = 0; i < 2; i++) {
+        const puff = makeBox(
+          0.14,
+          0.14,
+          0.14,
+          new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45 }),
+          0,
+          0.86 + i * 0.16,
+          -0.45 + i * 0.9,
+          { parent: g, cast: false }
+        )
+        this.steamPuffs.push({ mesh: puff, baseY: 0.84, phase: i * 1.6 + 0.5 })
+      }
+      g.position.set(8.08, 0, -3.02)
+      inspect.lines.push('复古奶油陶瓷大浴缸，放满温水泡泡与小黄鸭，冬天泡澡最舒服啦')
     } else if (k === 'drying_rack') {
       makeBox(0.08, 1.65, 0.08, toonMat(0xc6d0d8), -0.95, 0.825, 0, { parent: g })
       makeBox(0.08, 1.65, 0.08, toonMat(0xc6d0d8), 0.95, 0.825, 0, { parent: g })
